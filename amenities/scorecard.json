@@ -1,10 +1,10 @@
 {
-  "generated_utc": "2026-11-29T17:29:34Z",
-  "n_verified": 118183,
+  "generated_utc": "2026-11-29T17:52:28Z",
+  "n_verified": 118181,
   "n_pending": 1244,
   "variables": {
     "surge_ft": {
-      "n": 7533,
+      "n": 7534,
       "bias": -0.28,
       "mae": 0.34,
       "rmse": 0.46,
@@ -56,7 +56,7 @@
         "7": 3.74,
         "8": 3.59,
         "9": 2.91,
-        "10": 2.57,
+        "10": 2.58,
         "11": 2.34,
         "12": 2.16,
         "13": 2.47,
@@ -92,7 +92,7 @@
         "7": -0.63,
         "8": -0.35,
         "9": 0.03,
-        "10": 0.29,
+        "10": 0.28,
         "11": 0.12,
         "12": 0.16,
         "13": 0.56,
@@ -114,7 +114,7 @@
     "rain_next_hr": {
       "n": 4346,
       "brier": 0.065,
-      "base_rate": 0.126,
+      "base_rate": 0.127,
       "brier_skill_vs_climo": 0.414,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "n_cond": 4346,
@@ -123,11 +123,11 @@
       "contingency_p50": {
         "hits": 248,
         "false_alarms": 97,
-        "misses": 301,
-        "pod": 0.452,
+        "misses": 302,
+        "pod": 0.451,
         "far": 0.281,
-        "csi": 0.384,
-        "freq_bias": 0.628,
+        "csi": 0.383,
+        "freq_bias": 0.627,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       }
     },
@@ -267,22 +267,22 @@
       "_note": "The SAME Open-Meteo cloud_cover forecast as cloud_pct, verified against the GOES-18 cloud mask over the cove (nearest scan within 45 min), which sees cloud at every height. Where cloud_pct is much worse than this, the difference is high cloud the airfields cannot see. The mask misses thin fog, so neither truth is complete on its own."
     },
     "sky_clear_3h": {
-      "n": 4348,
+      "n": 4347,
       "brier": 0.134,
       "base_rate": 0.369,
       "brier_skill_vs_climo": 0.426,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
-      "n_cond": 4348,
+      "n_cond": 4347,
       "brier_cond_climo": 0.195,
       "brier_skill_vs_cond_climo": 0.315,
       "contingency_p50": {
         "hits": 1079,
         "false_alarms": 330,
-        "misses": 525,
-        "pod": 0.673,
+        "misses": 523,
+        "pod": 0.674,
         "far": 0.234,
         "csi": 0.558,
-        "freq_bias": 0.878,
+        "freq_bias": 0.88,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       },
       "calibration": {
@@ -292,40 +292,40 @@
       "_note": "P(sky clear in 3 h). Fitted, not calibrated: an ensemble of three NWP cloud forecasts plus the observed sky three hours earlier, the layered low/mid/high cloud over the cove, wind regime, pressure, season and hour. Truth is the median METAR cloud fraction across KSHN/KOLM/KTCM/KPWT -- regional, which is acceptable because cloud is synoptic-scale where our rain is not. This is NOT the fog-on-the-water question; that is burnoff.py's, and it uses different instruments for good reason.",
       "_health": "REPLACED 2026-09-24. Rows up to that date came from a GOES binary mapped through a rolling calibration and scored -0.83 in the calibrated era; they are pooled here and drag the number down. The cause was never the calibration -- the TRUTH lived in goes_log.jsonl, eight days deep, so the predictor could be hedged but never fitted. Truth now comes from the median METAR cloud fraction across four airfields, which has five years, and the forecast comes from skyclear.json: 33,310 hours, leave-one-year-out Brier 0.0825, AUC 0.953, skill +0.655. Persistence alone -- the observed sky three hours earlier -- is worth +0.549 of that and the old version did not use it. Read the post-2026-09-24 rows; the pooled figure is two different variables added together.",
       "since_refit": {
-        "n": 4348,
+        "n": 4347,
         "base_rate": 0.369,
-        "brier": 0.1337,
+        "brier": 0.1335,
         "brier_skill_vs_climo": 0.426,
         "_note": "fitted model against a METAR target, from 2026-09-25. The pooled number above still carries the retired GOES-based rows.",
-        "n_cond": 4348,
+        "n_cond": 4347,
         "brier_cond_climo": 0.195,
         "brier_skill_vs_cond_climo": 0.315,
         "contingency_p50": {
           "hits": 1079,
           "false_alarms": 330,
-          "misses": 525,
-          "pod": 0.673,
+          "misses": 523,
+          "pod": 0.674,
           "far": 0.234,
           "csi": 0.558,
-          "freq_bias": 0.878,
+          "freq_bias": 0.88,
           "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
         }
       }
     },
     "sky_clear_3h_sat": {
-      "n": 4348,
-      "brier": 0.15,
+      "n": 4347,
+      "brier": 0.149,
       "base_rate": 0.261,
       "brier_skill_vs_climo": 0.225,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "contingency_p50": {
         "hits": 817,
         "false_alarms": 592,
-        "misses": 318,
-        "pod": 0.72,
+        "misses": 316,
+        "pod": 0.721,
         "far": 0.42,
-        "csi": 0.473,
-        "freq_bias": 1.241,
+        "csi": 0.474,
+        "freq_bias": 1.244,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       },
       "_note": "The SAME P(clear in 3 h) as sky_clear_3h, scored against the GOES cloud mask (nearest scan within 45 min, under 25%) instead of the airfield METARs it was fitted on. METAR cannot see cloud above 12,000 ft, so this is the 'is the sky actually clear' reading. First look (2026-09-29, 447 hours since the refit): skill +0.50 against METAR, +0.03 against the satellite; the truths disagreed on 23% of hours, 100 of 103 of them airfields-clear under satellite cloud. Not shown on the board."
@@ -551,24 +551,24 @@
     },
     "2h": {
       "tempfix": {
-        "n": 4159,
+        "n": 4158,
         "bias": -0.22,
         "mae": 1.48
       },
       "carry": {
-        "n": 4159,
+        "n": 4158,
         "bias": -0.08,
         "mae": 1.09
       }
     },
     "3h": {
       "tempfix": {
-        "n": 4160,
-        "bias": -0.19,
+        "n": 4159,
+        "bias": -0.18,
         "mae": 1.52
       },
       "carry": {
-        "n": 4160,
+        "n": 4159,
         "bias": -0.08,
         "mae": 1.31
       }
@@ -706,8 +706,8 @@
         "6": 4.49,
         "7": 4.16,
         "8": 4.6,
-        "9": 4.38,
-        "10": 4.92,
+        "9": 4.37,
+        "10": 4.95,
         "11": 4.04,
         "12": 3.74,
         "13": 4.34,
@@ -726,8 +726,8 @@
       "min_n_per_hour": 170,
       "diurnal_range": 1.51,
       "variance_match": {
-        "mean_corrected": 3.86,
-        "mean_observed": 3.86,
+        "mean_corrected": 3.858,
+        "mean_observed": 3.858,
         "sd_corrected": 6.451,
         "sd_observed": 2.857,
         "scale": 0.4429,
@@ -778,16 +778,16 @@
   "rain_truth": {
     "_note": "rain_next_hr is verified against the COVE's own gauges from switched_utc, on what they collected: one gauge up >= 0.02 in in the hour, or two gauges up at all. Until 2026-10-17 it read the gauges' hourly peak RATE, which counted single 0.01 in tips and hours with nothing collected (9% of hours 'wet' in a dry spell, against 1% on the totals); every row since switched_utc was rescored then. Before switched_utc it was GW2160 and then KSHN/KOLM METAR, 20+ km away, which disagreed with the cove on 11.5% of hours over 2025-26. variables.rain_next_hr therefore steps on that date. 'regional' keeps scoring the same forecasts against the old truth so the step can be read across.",
     "switched_utc": "2026-10-05T08:00:00Z",
-    "n_paired": 3928,
+    "n_paired": 3929,
     "cove": {
-      "brier": 0.0712,
+      "brier": 0.0713,
       "base_rate": 0.14
     },
     "regional": {
-      "brier": 0.0826,
+      "brier": 0.0827,
       "base_rate": 0.159
     },
-    "disagree": 301
+    "disagree": 302
   },
   "bakeoff": {
     "_note": "same variable, lead, and obs across sources; lowest rmse wins. _vs_default: on hours the default (Open-Meteo best_match = HRRR here) was scored too, how often each source beat it, tied (within 0.05), and was the best of all sources",
