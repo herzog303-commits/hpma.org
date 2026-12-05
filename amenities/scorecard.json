@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-05T02:36:29Z",
-  "n_verified": 117258,
-  "n_pending": 1278,
+  "generated_utc": "2026-12-05T02:57:06Z",
+  "n_verified": 117242,
+  "n_pending": 1282,
   "variables": {
     "surge_ft": {
       "n": 7420,
@@ -28,7 +28,7 @@
         "15": -0.11,
         "16": -0.12,
         "17": -0.13,
-        "18": -0.2,
+        "18": -0.19,
         "19": -0.25,
         "20": -0.27,
         "21": -0.31,
@@ -40,7 +40,7 @@
       "_diurnal": "bias_by_hour_local is the SAME bias split by local hour. Where diurnal_range approaches or exceeds the overall bias, a flat correction is the wrong instrument and an hour-of-day correction is warranted."
     },
     "wind_kt": {
-      "n": 4214,
+      "n": 4213,
       "bias": 3.76,
       "mae": 3.94,
       "rmse": 4.63,
@@ -64,19 +64,19 @@
         "15": 2.9,
         "16": 3.4,
         "17": 3.6,
-        "18": 4.36,
-        "19": 4.47,
+        "18": 4.34,
+        "19": 4.49,
         "20": 4.24,
         "21": 4.17,
         "22": 4.34,
         "23": 4.08
       },
-      "diurnal_range": 1.84,
+      "diurnal_range": 1.86,
       "note": "bias = forecast - observed; add suggested_adjustment to de-bias",
       "_diurnal": "bias_by_hour_local is the SAME bias split by local hour. Where diurnal_range approaches or exceeds the overall bias, a flat correction is the wrong instrument and an hour-of-day correction is warranted."
     },
     "temp_f": {
-      "n": 4219,
+      "n": 4218,
       "bias": -0.16,
       "mae": 0.8,
       "rmse": 1.19,
@@ -119,7 +119,7 @@
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "n_cond": 4219,
       "brier_cond_climo": 0.13,
-      "brier_skill_vs_cond_climo": 0.424,
+      "brier_skill_vs_cond_climo": 0.423,
       "contingency_p50": {
         "hits": 335,
         "false_alarms": 105,
@@ -267,22 +267,22 @@
       "_note": "The SAME Open-Meteo cloud_cover forecast as cloud_pct, verified against the GOES-18 cloud mask over the cove (nearest scan within 45 min), which sees cloud at every height. Where cloud_pct is much worse than this, the difference is high cloud the airfields cannot see. The mask misses thin fog, so neither truth is complete on its own."
     },
     "sky_clear_3h": {
-      "n": 4221,
+      "n": 4220,
       "brier": 0.12,
-      "base_rate": 0.31,
+      "base_rate": 0.309,
       "brier_skill_vs_climo": 0.438,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
-      "n_cond": 4221,
+      "n_cond": 4220,
       "brier_cond_climo": 0.179,
       "brier_skill_vs_cond_climo": 0.33,
       "contingency_p50": {
-        "hits": 847,
+        "hits": 845,
         "false_alarms": 279,
         "misses": 460,
         "pod": 0.648,
         "far": 0.248,
-        "csi": 0.534,
-        "freq_bias": 0.862,
+        "csi": 0.533,
+        "freq_bias": 0.861,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       },
       "calibration": {
@@ -292,39 +292,39 @@
       "_note": "P(sky clear in 3 h). Fitted, not calibrated: an ensemble of three NWP cloud forecasts plus the observed sky three hours earlier, the layered low/mid/high cloud over the cove, wind regime, pressure, season and hour. Truth is the median METAR cloud fraction across KSHN/KOLM/KTCM/KPWT -- regional, which is acceptable because cloud is synoptic-scale where our rain is not. This is NOT the fog-on-the-water question; that is burnoff.py's, and it uses different instruments for good reason.",
       "_health": "REPLACED 2026-09-24. Rows up to that date came from a GOES binary mapped through a rolling calibration and scored -0.83 in the calibrated era; they are pooled here and drag the number down. The cause was never the calibration -- the TRUTH lived in goes_log.jsonl, eight days deep, so the predictor could be hedged but never fitted. Truth now comes from the median METAR cloud fraction across four airfields, which has five years, and the forecast comes from skyclear.json: 33,310 hours, leave-one-year-out Brier 0.0825, AUC 0.953, skill +0.655. Persistence alone -- the observed sky three hours earlier -- is worth +0.549 of that and the old version did not use it. Read the post-2026-09-24 rows; the pooled figure is two different variables added together.",
       "since_refit": {
-        "n": 4221,
-        "base_rate": 0.31,
+        "n": 4220,
+        "base_rate": 0.309,
         "brier": 0.12,
         "brier_skill_vs_climo": 0.438,
         "_note": "fitted model against a METAR target, from 2026-09-25. The pooled number above still carries the retired GOES-based rows.",
-        "n_cond": 4221,
+        "n_cond": 4220,
         "brier_cond_climo": 0.179,
         "brier_skill_vs_cond_climo": 0.33,
         "contingency_p50": {
-          "hits": 847,
+          "hits": 845,
           "false_alarms": 279,
           "misses": 460,
           "pod": 0.648,
           "far": 0.248,
-          "csi": 0.534,
-          "freq_bias": 0.862,
+          "csi": 0.533,
+          "freq_bias": 0.861,
           "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
         }
       }
     },
     "sky_clear_3h_sat": {
-      "n": 4221,
+      "n": 4220,
       "brier": 0.129,
       "base_rate": 0.219,
-      "brier_skill_vs_climo": 0.245,
+      "brier_skill_vs_climo": 0.244,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "contingency_p50": {
-        "hits": 648,
+        "hits": 646,
         "false_alarms": 478,
         "misses": 278,
-        "pod": 0.7,
+        "pod": 0.699,
         "far": 0.425,
-        "csi": 0.462,
+        "csi": 0.461,
         "freq_bias": 1.216,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       },
@@ -551,24 +551,24 @@
     },
     "2h": {
       "tempfix": {
-        "n": 3988,
+        "n": 3987,
         "bias": -0.23,
         "mae": 1.41
       },
       "carry": {
-        "n": 3988,
+        "n": 3987,
         "bias": -0.08,
         "mae": 1.06
       }
     },
     "3h": {
       "tempfix": {
-        "n": 3990,
+        "n": 3989,
         "bias": -0.19,
         "mae": 1.47
       },
       "carry": {
-        "n": 3990,
+        "n": 3989,
         "bias": -0.09,
         "mae": 1.28
       }
@@ -577,14 +577,14 @@
   },
   "windfix_verification": {
     "raw": {
-      "n": 4214,
+      "n": 4213,
       "bias": 3.76,
       "mae": 3.94,
       "rmse": 4.63,
       "sd_of_error": 2.71
     },
     "corrected": {
-      "n": 4214,
+      "n": 4213,
       "bias": 0.42,
       "mae": 1.11,
       "rmse": 1.55,
@@ -596,13 +596,13 @@
   },
   "tempfix_verification": {
     "raw": {
-      "n": 4075,
+      "n": 4074,
       "bias": 0.59,
       "mae": 1.51,
       "rmse": 1.96
     },
     "corrected": {
-      "n": 4075,
+      "n": 4074,
       "bias": -0.3,
       "mae": 1.34,
       "rmse": 1.76
@@ -613,7 +613,7 @@
   "cove_verification": {
     "_note": "same forecast verified at the cove's own weather stations. This USED to be the contrast against Grapeview in variables{}, but GW2160 went off the air on 2026-09-16 and the live reference moved to the same cove station on 2026-09-21, so the two now share a SOURCE -- though not a SAMPLE, since cove rows shadow only the 0-lead forecasts, which is why the two still differ (1.42 vs 1.77 F when switched). The board corrects its displayed forecast from THIS table, so it is kept as the stable, board-facing contract. Restoring a genuine second site means GW2160 again -- done 2026-10-05, see two_site_verification; it matters because the two-site agreement is what makes the +3 kt wind bias a finding rather than a siting artifact.",
     "wind_kt": {
-      "n": 4069,
+      "n": 4068,
       "bias": 3.75,
       "mae": 3.94,
       "rmse": 4.63,
@@ -636,8 +636,8 @@
         "15": 2.82,
         "16": 3.34,
         "17": 3.66,
-        "18": 4.43,
-        "19": 4.5,
+        "18": 4.4,
+        "19": 4.51,
         "20": 4.34,
         "21": 4.25,
         "22": 4.34,
@@ -645,19 +645,19 @@
       },
       "hours_covered": 24,
       "min_n_per_hour": 159,
-      "diurnal_range": 1.99,
+      "diurnal_range": 2.0,
       "variance_match": {
-        "mean_corrected": 1.264,
-        "mean_observed": 1.265,
+        "mean_corrected": 1.266,
+        "mean_observed": 1.266,
         "sd_corrected": 3.149,
         "sd_observed": 1.444,
-        "scale": 0.4586,
+        "scale": 0.4587,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
         "_why": "the hour-corrected forecast carries 218% of the observed spread, so it is unbiased on average and still too windy at the top."
       }
     },
     "temp_f": {
-      "n": 4219,
+      "n": 4218,
       "bias": -0.16,
       "mae": 0.8,
       "rmse": 1.18,
@@ -692,7 +692,7 @@
       "diurnal_range": 1.79
     },
     "wind_gust_kt": {
-      "n": 4214,
+      "n": 4213,
       "bias": 5.02,
       "mae": 5.47,
       "rmse": 7.57,
@@ -715,8 +715,8 @@
         "15": 5.06,
         "16": 5.28,
         "17": 4.69,
-        "18": 5.47,
-        "19": 5.64,
+        "18": 5.44,
+        "19": 5.66,
         "20": 5.32,
         "21": 5.15,
         "22": 5.56,
@@ -724,13 +724,13 @@
       },
       "hours_covered": 24,
       "min_n_per_hour": 166,
-      "diurnal_range": 1.13,
+      "diurnal_range": 1.15,
       "variance_match": {
-        "mean_corrected": 3.923,
-        "mean_observed": 3.923,
+        "mean_corrected": 3.925,
+        "mean_observed": 3.925,
         "sd_corrected": 6.866,
         "sd_observed": 2.923,
-        "scale": 0.4258,
+        "scale": 0.4257,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
         "_why": "the hour-corrected forecast carries 235% of the observed spread, so it is unbiased on average and still too windy at the top."
       }
@@ -740,36 +740,36 @@
     "_note": "The 0-lead wind and temperature forecasts verified at the cove (its own weather station) and at Grapeview (GW2160 via CWOP, 4.5 km W) on the same hours. Restored 2026-10-05 when aprsis.py's silence-guard bug was fixed; Grapeview rows start then. If the model's wind bias is about the same at both, it is the model; if it differs, it is siting.",
     "wind_kt": {
       "grapeview_all": {
-        "n": 3912,
+        "n": 3910,
         "bias": 3.84,
         "mae": 3.95
       },
-      "n_paired": 3767,
+      "n_paired": 3765,
       "cove": {
-        "n": 3767,
+        "n": 3765,
         "bias": 3.76,
         "mae": 3.94
       },
       "grapeview": {
-        "n": 3767,
+        "n": 3765,
         "bias": 3.85,
         "mae": 3.96
       }
     },
     "temp_f": {
       "grapeview_all": {
-        "n": 3912,
+        "n": 3910,
         "bias": 0.27,
         "mae": 0.71
       },
-      "n_paired": 3912,
+      "n_paired": 3910,
       "cove": {
-        "n": 3912,
+        "n": 3910,
         "bias": -0.18,
         "mae": 0.8
       },
       "grapeview": {
-        "n": 3912,
+        "n": 3910,
         "bias": 0.27,
         "mae": 0.71
       }
@@ -784,7 +784,7 @@
       "base_rate": 0.161
     },
     "regional": {
-      "brier": 0.0851,
+      "brier": 0.0852,
       "base_rate": 0.177
     },
     "disagree": 336
