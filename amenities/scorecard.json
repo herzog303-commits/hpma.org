@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-05T13:25:59Z",
-  "n_verified": 117134,
-  "n_pending": 1268,
+  "generated_utc": "2026-12-05T13:46:42Z",
+  "n_verified": 117130,
+  "n_pending": 1269,
   "variables": {
     "surge_ft": {
       "n": 7417,
@@ -15,8 +15,8 @@
         "2": -0.4,
         "3": -0.4,
         "4": -0.42,
-        "5": -0.42,
-        "6": -0.4,
+        "5": -0.43,
+        "6": -0.41,
         "7": -0.42,
         "8": -0.44,
         "9": -0.46,
@@ -51,8 +51,8 @@
         "2": 4.38,
         "3": 4.22,
         "4": 4.01,
-        "5": 3.96,
-        "6": 4.02,
+        "5": 3.95,
+        "6": 4.03,
         "7": 3.9,
         "8": 3.71,
         "9": 3.16,
@@ -112,12 +112,12 @@
       "_diurnal": "bias_by_hour_local is the SAME bias split by local hour. Where diurnal_range approaches or exceeds the overall bias, a flat correction is the wrong instrument and an hour-of-day correction is warranted."
     },
     "rain_next_hr": {
-      "n": 4211,
+      "n": 4210,
       "brier": 0.075,
       "base_rate": 0.161,
       "brier_skill_vs_climo": 0.442,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
-      "n_cond": 4211,
+      "n_cond": 4210,
       "brier_cond_climo": 0.131,
       "brier_skill_vs_cond_climo": 0.424,
       "contingency_p50": {
@@ -539,12 +539,12 @@
   "carry_verification": {
     "1h": {
       "tempfix": {
-        "n": 3978,
-        "bias": -0.28,
+        "n": 3977,
+        "bias": -0.29,
         "mae": 1.38
       },
       "carry": {
-        "n": 3978,
+        "n": 3977,
         "bias": -0.06,
         "mae": 0.77
       }
@@ -605,7 +605,7 @@
       "n": 4066,
       "bias": -0.31,
       "mae": 1.33,
-      "rmse": 1.76
+      "rmse": 1.75
     },
     "_note": "paired on identical valid hours, against the MEDIAN OF >=3 STATIONS -- the quantity train_tempfix.py was fitted on. 'raw' is Open-Meteo temperature_2m, the exact input tempfix corrects; it is NOT nc['temp_cove_f'], which already carries its own cove offset and briefly stood in here, making the correction look twice as bad as the forecast it was not correcting. Verifying against the primary station alone would be the same category of error: the primary station has its own microclimate, about 1 F from the network at any hour, and that microclimate is this project's subject rather than model error. If corrected is not better here, the correction is not working in production whatever the backtest said.",
     "mae_change_pct": -11.3
@@ -623,8 +623,8 @@
         "2": 4.41,
         "3": 4.22,
         "4": 4.03,
-        "5": 3.99,
-        "6": 4.02,
+        "5": 3.98,
+        "6": 4.03,
         "7": 3.88,
         "8": 3.77,
         "9": 3.17,
@@ -702,7 +702,7 @@
         "2": 5.09,
         "3": 5.07,
         "4": 4.5,
-        "5": 4.52,
+        "5": 4.51,
         "6": 4.75,
         "7": 4.52,
         "8": 4.85,
@@ -727,10 +727,10 @@
       "diurnal_range": 1.12,
       "variance_match": {
         "mean_corrected": 3.934,
-        "mean_observed": 3.934,
+        "mean_observed": 3.933,
         "sd_corrected": 6.868,
         "sd_observed": 2.924,
-        "scale": 0.4257,
+        "scale": 0.4258,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
         "_why": "the hour-corrected forecast carries 235% of the observed spread, so it is unbiased on average and still too windy at the top."
       }
@@ -740,36 +740,36 @@
     "_note": "The 0-lead wind and temperature forecasts verified at the cove (its own weather station) and at Grapeview (GW2160 via CWOP, 4.5 km W) on the same hours. Restored 2026-10-05 when aprsis.py's silence-guard bug was fixed; Grapeview rows start then. If the model's wind bias is about the same at both, it is the model; if it differs, it is siting.",
     "wind_kt": {
       "grapeview_all": {
-        "n": 3904,
+        "n": 3903,
         "bias": 3.84,
         "mae": 3.95
       },
-      "n_paired": 3759,
+      "n_paired": 3758,
       "cove": {
-        "n": 3759,
+        "n": 3758,
         "bias": 3.76,
         "mae": 3.94
       },
       "grapeview": {
-        "n": 3759,
+        "n": 3758,
         "bias": 3.85,
         "mae": 3.96
       }
     },
     "temp_f": {
       "grapeview_all": {
-        "n": 3904,
+        "n": 3903,
         "bias": 0.27,
         "mae": 0.7
       },
-      "n_paired": 3904,
+      "n_paired": 3903,
       "cove": {
-        "n": 3904,
+        "n": 3903,
         "bias": -0.18,
         "mae": 0.8
       },
       "grapeview": {
-        "n": 3904,
+        "n": 3903,
         "bias": 0.27,
         "mae": 0.7
       }
@@ -778,13 +778,13 @@
   "rain_truth": {
     "_note": "rain_next_hr is verified against the COVE's own gauges from switched_utc, on what they collected: one gauge up >= 0.02 in in the hour, or two gauges up at all. Until 2026-10-17 it read the gauges' hourly peak RATE, which counted single 0.01 in tips and hours with nothing collected (9% of hours 'wet' in a dry spell, against 1% on the totals); every row since switched_utc was rescored then. Before switched_utc it was GW2160 and then KSHN/KOLM METAR, 20+ km away, which disagreed with the cove on 11.5% of hours over 2025-26. variables.rain_next_hr therefore steps on that date. 'regional' keeps scoring the same forecasts against the old truth so the step can be read across.",
     "switched_utc": "2026-10-05T08:00:00Z",
-    "n_paired": 4211,
+    "n_paired": 4210,
     "cove": {
       "brier": 0.0754,
       "base_rate": 0.161
     },
     "regional": {
-      "brier": 0.0843,
+      "brier": 0.0844,
       "base_rate": 0.176
     },
     "disagree": 331
