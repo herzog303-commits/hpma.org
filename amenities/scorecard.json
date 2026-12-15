@@ -1,10 +1,10 @@
 {
-  "generated_utc": "2026-12-15T08:24:02Z",
-  "n_verified": 113866,
-  "n_pending": 1022,
+  "generated_utc": "2026-12-15T08:45:12Z",
+  "n_verified": 113862,
+  "n_pending": 1021,
   "variables": {
     "surge_ft": {
-      "n": 7288,
+      "n": 7290,
       "bias": -0.31,
       "mae": 0.39,
       "rmse": 0.5,
@@ -41,13 +41,13 @@
     },
     "wind_kt": {
       "n": 4022,
-      "bias": 4.13,
+      "bias": 4.14,
       "mae": 4.28,
-      "rmse": 5.01,
-      "suggested_adjustment": -4.13,
+      "rmse": 5.02,
+      "suggested_adjustment": -4.14,
       "bias_by_hour_local": {
-        "0": 4.44,
-        "1": 4.56,
+        "0": 4.48,
+        "1": 4.57,
         "2": 4.57,
         "3": 4.4,
         "4": 4.24,
@@ -82,7 +82,7 @@
       "rmse": 1.09,
       "suggested_adjustment": 0.15,
       "bias_by_hour_local": {
-        "0": -0.65,
+        "0": -0.64,
         "1": -0.69,
         "2": -0.54,
         "3": -0.51,
@@ -113,21 +113,21 @@
     },
     "rain_next_hr": {
       "n": 4023,
-      "brier": 0.093,
+      "brier": 0.094,
       "base_rate": 0.219,
-      "brier_skill_vs_climo": 0.454,
+      "brier_skill_vs_climo": 0.453,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "n_cond": 4023,
       "brier_cond_climo": 0.169,
-      "brier_skill_vs_cond_climo": 0.448,
+      "brier_skill_vs_cond_climo": 0.447,
       "contingency_p50": {
         "hits": 476,
-        "false_alarms": 136,
+        "false_alarms": 137,
         "misses": 405,
         "pod": 0.54,
-        "far": 0.222,
+        "far": 0.223,
         "csi": 0.468,
-        "freq_bias": 0.695,
+        "freq_bias": 0.696,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       }
     },
@@ -266,22 +266,22 @@
       "_note": "The SAME Open-Meteo cloud_cover forecast as cloud_pct, verified against the GOES-18 cloud mask over the cove (nearest scan within 45 min), which sees cloud at every height. Where cloud_pct is much worse than this, the difference is high cloud the airfields cannot see. The mask misses thin fog, so neither truth is complete on its own."
     },
     "sky_clear_3h": {
-      "n": 4024,
+      "n": 4023,
       "brier": 0.101,
       "base_rate": 0.219,
-      "brier_skill_vs_climo": 0.41,
+      "brier_skill_vs_climo": 0.409,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
-      "n_cond": 4024,
+      "n_cond": 4023,
       "brier_cond_climo": 0.145,
       "brier_skill_vs_cond_climo": 0.303,
       "contingency_p50": {
-        "hits": 485,
+        "hits": 483,
         "false_alarms": 185,
         "misses": 397,
-        "pod": 0.55,
-        "far": 0.276,
-        "csi": 0.455,
-        "freq_bias": 0.76,
+        "pod": 0.549,
+        "far": 0.277,
+        "csi": 0.454,
+        "freq_bias": 0.759,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       },
       "calibration": {
@@ -291,40 +291,40 @@
       "_note": "P(sky clear in 3 h). Fitted, not calibrated: an ensemble of three NWP cloud forecasts plus the observed sky three hours earlier, the layered low/mid/high cloud over the cove, wind regime, pressure, season and hour. Truth is the median METAR cloud fraction across KSHN/KOLM/KTCM/KPWT -- regional, which is acceptable because cloud is synoptic-scale where our rain is not. This is NOT the fog-on-the-water question; that is burnoff.py's, and it uses different instruments for good reason.",
       "_health": "REPLACED 2026-09-24. Rows up to that date came from a GOES binary mapped through a rolling calibration and scored -0.83 in the calibrated era; they are pooled here and drag the number down. The cause was never the calibration -- the TRUTH lived in goes_log.jsonl, eight days deep, so the predictor could be hedged but never fitted. Truth now comes from the median METAR cloud fraction across four airfields, which has five years, and the forecast comes from skyclear.json: 33,310 hours, leave-one-year-out Brier 0.0825, AUC 0.953, skill +0.655. Persistence alone -- the observed sky three hours earlier -- is worth +0.549 of that and the old version did not use it. Read the post-2026-09-24 rows; the pooled figure is two different variables added together.",
       "since_refit": {
-        "n": 4024,
+        "n": 4023,
         "base_rate": 0.219,
         "brier": 0.101,
-        "brier_skill_vs_climo": 0.41,
+        "brier_skill_vs_climo": 0.409,
         "_note": "fitted model against a METAR target, from 2026-09-25. The pooled number above still carries the retired GOES-based rows.",
-        "n_cond": 4024,
+        "n_cond": 4023,
         "brier_cond_climo": 0.145,
         "brier_skill_vs_cond_climo": 0.303,
         "contingency_p50": {
-          "hits": 485,
+          "hits": 483,
           "false_alarms": 185,
           "misses": 397,
-          "pod": 0.55,
-          "far": 0.276,
-          "csi": 0.455,
-          "freq_bias": 0.76,
+          "pod": 0.549,
+          "far": 0.277,
+          "csi": 0.454,
+          "freq_bias": 0.759,
           "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
         }
       }
     },
     "sky_clear_3h_sat": {
-      "n": 4024,
+      "n": 4023,
       "brier": 0.103,
-      "base_rate": 0.131,
-      "brier_skill_vs_climo": 0.092,
+      "base_rate": 0.13,
+      "brier_skill_vs_climo": 0.089,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "contingency_p50": {
-        "hits": 311,
+        "hits": 309,
         "false_alarms": 359,
-        "misses": 215,
-        "pod": 0.591,
-        "far": 0.536,
-        "csi": 0.351,
-        "freq_bias": 1.274,
+        "misses": 216,
+        "pod": 0.589,
+        "far": 0.537,
+        "csi": 0.35,
+        "freq_bias": 1.272,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       },
       "_note": "The SAME P(clear in 3 h) as sky_clear_3h, scored against the GOES cloud mask (nearest scan within 45 min, under 25%) instead of the airfield METARs it was fitted on. METAR cannot see cloud above 12,000 ft, so this is the 'is the sky actually clear' reading. First look (2026-09-29, 447 hours since the refit): skill +0.50 against METAR, +0.03 against the satellite; the truths disagreed on 23% of hours, 100 of 103 of them airfields-clear under satellite cloud. Not shown on the board."
@@ -491,12 +491,12 @@
     },
     "3h": {
       "tempfix": {
-        "n": 3739,
+        "n": 3738,
         "bias": -0.18,
         "mae": 1.36
       },
       "carry": {
-        "n": 3739,
+        "n": 3738,
         "bias": -0.09,
         "mae": 1.19
       }
@@ -506,14 +506,14 @@
   "windfix_verification": {
     "raw": {
       "n": 4022,
-      "bias": 4.13,
+      "bias": 4.14,
       "mae": 4.28,
-      "rmse": 5.01,
+      "rmse": 5.02,
       "sd_of_error": 2.84
     },
     "corrected": {
       "n": 4022,
-      "bias": 0.38,
+      "bias": 0.39,
       "mae": 1.13,
       "rmse": 1.59,
       "sd_of_error": 1.54
@@ -546,8 +546,8 @@
       "mae": 4.27,
       "rmse": 5.0,
       "bias_by_hour_local": {
-        "0": 4.44,
-        "1": 4.56,
+        "0": 4.48,
+        "1": 4.57,
         "2": 4.57,
         "3": 4.4,
         "4": 4.24,
@@ -575,11 +575,11 @@
       "min_n_per_hour": 158,
       "diurnal_range": 1.52,
       "variance_match": {
-        "mean_corrected": 1.552,
-        "mean_observed": 1.553,
-        "sd_corrected": 3.564,
+        "mean_corrected": 1.553,
+        "mean_observed": 1.554,
+        "sd_corrected": 3.566,
         "sd_observed": 1.673,
-        "scale": 0.4693,
+        "scale": 0.469,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
         "_why": "the hour-corrected forecast carries 213% of the observed spread, so it is unbiased on average and still too windy at the top."
       }
@@ -590,7 +590,7 @@
       "mae": 0.71,
       "rmse": 1.09,
       "bias_by_hour_local": {
-        "0": -0.65,
+        "0": -0.64,
         "1": -0.69,
         "2": -0.54,
         "3": -0.51,
@@ -625,8 +625,8 @@
       "mae": 6.36,
       "rmse": 8.66,
       "bias_by_hour_local": {
-        "0": 5.75,
-        "1": 5.75,
+        "0": 5.84,
+        "1": 5.77,
         "2": 5.63,
         "3": 5.56,
         "4": 5.18,
@@ -654,11 +654,11 @@
       "min_n_per_hour": 158,
       "diurnal_range": 1.72,
       "variance_match": {
-        "mean_corrected": 4.421,
-        "mean_observed": 4.421,
-        "sd_corrected": 7.922,
-        "sd_observed": 3.237,
-        "scale": 0.4087,
+        "mean_corrected": 4.423,
+        "mean_observed": 4.423,
+        "sd_corrected": 7.927,
+        "sd_observed": 3.238,
+        "scale": 0.4085,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
         "_why": "the hour-corrected forecast carries 245% of the observed spread, so it is unbiased on average and still too windy at the top."
       }
@@ -676,7 +676,7 @@
       "cove": {
         "n": 3733,
         "bias": 4.11,
-        "mae": 4.25
+        "mae": 4.26
       },
       "grapeview": {
         "n": 3733,
@@ -708,11 +708,11 @@
     "switched_utc": "2026-10-05T08:00:00Z",
     "n_paired": 4023,
     "cove": {
-      "brier": 0.0934,
+      "brier": 0.0936,
       "base_rate": 0.219
     },
     "regional": {
-      "brier": 0.1023,
+      "brier": 0.1024,
       "base_rate": 0.229
     },
     "disagree": 381
