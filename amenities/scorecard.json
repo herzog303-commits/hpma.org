@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-21T18:30:01Z",
-  "n_verified": 114155,
-  "n_pending": 1066,
+  "generated_utc": "2026-12-21T18:47:40Z",
+  "n_verified": 114156,
+  "n_pending": 1065,
   "variables": {
     "surge_ft": {
       "n": 7281,
@@ -41,10 +41,10 @@
     },
     "wind_kt": {
       "n": 4040,
-      "bias": 4.51,
+      "bias": 4.52,
       "mae": 4.61,
       "rmse": 5.4,
-      "suggested_adjustment": -4.51,
+      "suggested_adjustment": -4.52,
       "bias_by_hour_local": {
         "0": 4.58,
         "1": 4.62,
@@ -56,8 +56,8 @@
         "7": 4.47,
         "8": 4.19,
         "9": 3.94,
-        "10": 3.94,
-        "11": 3.89,
+        "10": 3.96,
+        "11": 3.93,
         "12": 4.17,
         "13": 4.33,
         "14": 4.52,
@@ -71,7 +71,7 @@
         "22": 4.85,
         "23": 4.43
       },
-      "diurnal_range": 1.13,
+      "diurnal_range": 1.09,
       "note": "bias = forecast - observed; add suggested_adjustment to de-bias",
       "_diurnal": "bias_by_hour_local is the SAME bias split by local hour. Where diurnal_range approaches or exceeds the overall bias, a flat correction is the wrong instrument and an hour-of-day correction is warranted."
     },
@@ -92,7 +92,7 @@
         "7": -0.3,
         "8": -0.16,
         "9": -0.0,
-        "10": -0.01,
+        "10": -0.04,
         "11": 0.09,
         "12": 0.19,
         "13": 0.28,
@@ -187,11 +187,11 @@
       }
     },
     "cloud_pct": {
-      "n": 1426,
-      "bias": 8.4,
+      "n": 1427,
+      "bias": 8.39,
       "mae": 25.47,
-      "rmse": 40.92,
-      "suggested_adjustment": -8.4,
+      "rmse": 40.91,
+      "suggested_adjustment": -8.39,
       "bias_by_hour_local": {
         "0": 8.05,
         "1": 3.45,
@@ -203,7 +203,7 @@
         "7": 2.78,
         "8": 1.25,
         "9": 5.54,
-        "10": 6.37,
+        "10": 5.96,
         "11": 5.9,
         "12": 10.38,
         "13": 14.74,
@@ -265,11 +265,11 @@
       "n": 4039,
       "brier": 0.09,
       "base_rate": 0.134,
-      "brier_skill_vs_climo": 0.225,
+      "brier_skill_vs_climo": 0.226,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "n_cond": 4039,
       "brier_cond_climo": 0.122,
-      "brier_skill_vs_cond_climo": 0.262,
+      "brier_skill_vs_cond_climo": 0.263,
       "contingency_p50": {
         "hits": 183,
         "false_alarms": 142,
@@ -281,8 +281,8 @@
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       },
       "calibration": {
-        "0.0": 0.122,
-        "1.0": 0.59
+        "0.0": 0.123,
+        "1.0": 0.591
       },
       "_note": "P(sky clear in 3 h). Fitted, not calibrated: an ensemble of three NWP cloud forecasts plus the observed sky three hours earlier, the layered low/mid/high cloud over the cove, wind regime, pressure, season and hour. Truth is the median METAR cloud fraction across KSHN/KOLM/KTCM/KPWT -- regional, which is acceptable because cloud is synoptic-scale where our rain is not. This is NOT the fog-on-the-water question; that is burnoff.py's, and it uses different instruments for good reason.",
       "_health": "REPLACED 2026-09-24. Rows up to that date came from a GOES binary mapped through a rolling calibration and scored -0.83 in the calibrated era; they are pooled here and drag the number down. The cause was never the calibration -- the TRUTH lived in goes_log.jsonl, eight days deep, so the predictor could be hedged but never fitted. Truth now comes from the median METAR cloud fraction across four airfields, which has five years, and the forecast comes from skyclear.json: 33,310 hours, leave-one-year-out Brier 0.0825, AUC 0.953, skill +0.655. Persistence alone -- the observed sky three hours earlier -- is worth +0.549 of that and the old version did not use it. Read the post-2026-09-24 rows; the pooled figure is two different variables added together.",
@@ -290,11 +290,11 @@
         "n": 4039,
         "base_rate": 0.134,
         "brier": 0.09,
-        "brier_skill_vs_climo": 0.225,
+        "brier_skill_vs_climo": 0.226,
         "_note": "fitted model against a METAR target, from 2026-09-25. The pooled number above still carries the retired GOES-based rows.",
         "n_cond": 4039,
         "brier_cond_climo": 0.122,
-        "brier_skill_vs_cond_climo": 0.262,
+        "brier_skill_vs_cond_climo": 0.263,
         "contingency_p50": {
           "hits": 183,
           "false_alarms": 142,
@@ -310,17 +310,17 @@
     "sky_clear_3h_sat": {
       "n": 4039,
       "brier": 0.078,
-      "base_rate": 0.074,
-      "brier_skill_vs_climo": -0.13,
+      "base_rate": 0.075,
+      "brier_skill_vs_climo": -0.128,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "contingency_p50": {
         "hits": 101,
         "false_alarms": 224,
-        "misses": 199,
-        "pod": 0.337,
+        "misses": 200,
+        "pod": 0.336,
         "far": 0.689,
-        "csi": 0.193,
-        "freq_bias": 1.083,
+        "csi": 0.192,
+        "freq_bias": 1.08,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       },
       "_note": "The SAME P(clear in 3 h) as sky_clear_3h, scored against the GOES cloud mask (nearest scan within 45 min, under 25%) instead of the airfield METARs it was fitted on. METAR cannot see cloud above 12,000 ft, so this is the 'is the sky actually clear' reading. First look (2026-09-29, 447 hours since the refit): skill +0.50 against METAR, +0.03 against the satellite; the truths disagreed on 23% of hours, 100 of 103 of them airfields-clear under satellite cloud. Not shown on the board."
@@ -500,21 +500,21 @@
   "windfix_verification": {
     "raw": {
       "n": 4040,
-      "bias": 4.51,
+      "bias": 4.52,
       "mae": 4.61,
       "rmse": 5.4,
-      "sd_of_error": 2.97
+      "sd_of_error": 2.96
     },
     "corrected": {
       "n": 4040,
       "bias": 0.42,
-      "mae": 1.14,
+      "mae": 1.13,
       "rmse": 1.59,
       "sd_of_error": 1.54
     },
     "sharpness_pct": 110.4,
     "_note": "paired on identical valid hours. 'corrected' is what the board displays -- hour-of-day de-bias then rescaled to the observed spread -- applied to regional_kt, the same quantity 'raw' logs. sharpness_pct is the corrected forecast's spread against the observed; the point of the rescale was that the hour-corrected wind carried ~158% of it, unbiased on average and still too windy at the top. Near 100 is the target; well under is the shrinkage trap that killed the gradient-boosted attempt.",
-    "mae_change_pct": -75.3
+    "mae_change_pct": -75.5
   },
   "tempfix_verification": {
     "raw": {
@@ -550,8 +550,8 @@
         "7": 4.47,
         "8": 4.19,
         "9": 3.94,
-        "10": 3.94,
-        "11": 3.9,
+        "10": 3.96,
+        "11": 3.95,
         "12": 4.17,
         "13": 4.31,
         "14": 4.37,
@@ -567,13 +567,13 @@
       },
       "hours_covered": 24,
       "min_n_per_hour": 159,
-      "diurnal_range": 1.12,
+      "diurnal_range": 1.08,
       "variance_match": {
-        "mean_corrected": 1.694,
+        "mean_corrected": 1.693,
         "mean_observed": 1.693,
-        "sd_corrected": 3.805,
+        "sd_corrected": 3.804,
         "sd_observed": 1.708,
-        "scale": 0.4488,
+        "scale": 0.4489,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
         "_why": "the hour-corrected forecast carries 223% of the observed spread, so it is unbiased on average and still too windy at the top."
       }
@@ -594,7 +594,7 @@
         "7": -0.3,
         "8": -0.16,
         "9": -0.0,
-        "10": -0.01,
+        "10": -0.04,
         "11": 0.08,
         "12": 0.19,
         "13": 0.26,
@@ -630,7 +630,7 @@
         "8": 6.18,
         "9": 6.21,
         "10": 7.01,
-        "11": 6.76,
+        "11": 6.83,
         "12": 7.06,
         "13": 7.94,
         "14": 8.55,
@@ -650,11 +650,11 @@
       "variance_match": {
         "mean_corrected": 4.81,
         "mean_observed": 4.811,
-        "sd_corrected": 8.505,
+        "sd_corrected": 8.503,
         "sd_observed": 3.478,
-        "scale": 0.409,
+        "scale": 0.4091,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
-        "_why": "the hour-corrected forecast carries 245% of the observed spread, so it is unbiased on average and still too windy at the top."
+        "_why": "the hour-corrected forecast carries 244% of the observed spread, so it is unbiased on average and still too windy at the top."
       }
     }
   },
@@ -681,7 +681,7 @@
     "temp_f": {
       "grapeview_all": {
         "n": 3749,
-        "bias": 0.12,
+        "bias": 0.11,
         "mae": 0.58
       },
       "n_paired": 3749,
@@ -692,7 +692,7 @@
       },
       "grapeview": {
         "n": 3749,
-        "bias": 0.12,
+        "bias": 0.11,
         "mae": 0.58
       }
     }
