@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-22T03:30:12Z",
+  "generated_utc": "2026-12-22T03:47:46Z",
   "n_verified": 114229,
-  "n_pending": 1064,
+  "n_pending": 1065,
   "variables": {
     "surge_ft": {
       "n": 7282,
@@ -65,8 +65,8 @@
         "16": 4.67,
         "17": 4.76,
         "18": 4.98,
-        "19": 4.98,
-        "20": 4.86,
+        "19": 4.97,
+        "20": 4.87,
         "21": 4.78,
         "22": 4.85,
         "23": 4.43
@@ -101,8 +101,8 @@
         "16": 0.57,
         "17": 0.05,
         "18": -0.33,
-        "19": -0.32,
-        "20": -0.41,
+        "19": -0.33,
+        "20": -0.42,
         "21": -0.44,
         "22": -0.47,
         "23": -0.49
@@ -265,24 +265,24 @@
       "n": 4043,
       "brier": 0.09,
       "base_rate": 0.14,
-      "brier_skill_vs_climo": 0.248,
+      "brier_skill_vs_climo": 0.249,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "n_cond": 4043,
       "brier_cond_climo": 0.126,
       "brier_skill_vs_cond_climo": 0.281,
       "contingency_p50": {
-        "hits": 199,
+        "hits": 200,
         "false_alarms": 136,
         "misses": 365,
-        "pod": 0.353,
-        "far": 0.406,
-        "csi": 0.284,
-        "freq_bias": 0.594,
+        "pod": 0.354,
+        "far": 0.405,
+        "csi": 0.285,
+        "freq_bias": 0.595,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       },
       "calibration": {
-        "0.0": 0.159,
-        "1.0": 0.747
+        "0.0": 0.16,
+        "1.0": 0.755
       },
       "_note": "P(sky clear in 3 h). Fitted, not calibrated: an ensemble of three NWP cloud forecasts plus the observed sky three hours earlier, the layered low/mid/high cloud over the cove, wind regime, pressure, season and hour. Truth is the median METAR cloud fraction across KSHN/KOLM/KTCM/KPWT -- regional, which is acceptable because cloud is synoptic-scale where our rain is not. This is NOT the fog-on-the-water question; that is burnoff.py's, and it uses different instruments for good reason.",
       "_health": "REPLACED 2026-09-24. Rows up to that date came from a GOES binary mapped through a rolling calibration and scored -0.83 in the calibrated era; they are pooled here and drag the number down. The cause was never the calibration -- the TRUTH lived in goes_log.jsonl, eight days deep, so the predictor could be hedged but never fitted. Truth now comes from the median METAR cloud fraction across four airfields, which has five years, and the forecast comes from skyclear.json: 33,310 hours, leave-one-year-out Brier 0.0825, AUC 0.953, skill +0.655. Persistence alone -- the observed sky three hours earlier -- is worth +0.549 of that and the old version did not use it. Read the post-2026-09-24 rows; the pooled figure is two different variables added together.",
@@ -290,19 +290,19 @@
         "n": 4043,
         "base_rate": 0.14,
         "brier": 0.0903,
-        "brier_skill_vs_climo": 0.248,
+        "brier_skill_vs_climo": 0.249,
         "_note": "fitted model against a METAR target, from 2026-09-25. The pooled number above still carries the retired GOES-based rows.",
         "n_cond": 4043,
         "brier_cond_climo": 0.126,
         "brier_skill_vs_cond_climo": 0.281,
         "contingency_p50": {
-          "hits": 199,
+          "hits": 200,
           "false_alarms": 136,
           "misses": 365,
-          "pod": 0.353,
-          "far": 0.406,
-          "csi": 0.284,
-          "freq_bias": 0.594,
+          "pod": 0.354,
+          "far": 0.405,
+          "csi": 0.285,
+          "freq_bias": 0.595,
           "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
         }
       }
@@ -311,15 +311,15 @@
       "n": 4043,
       "brier": 0.078,
       "base_rate": 0.08,
-      "brier_skill_vs_climo": -0.067,
+      "brier_skill_vs_climo": -0.065,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "contingency_p50": {
-        "hits": 117,
+        "hits": 118,
         "false_alarms": 218,
         "misses": 205,
-        "pod": 0.363,
-        "far": 0.651,
-        "csi": 0.217,
+        "pod": 0.365,
+        "far": 0.649,
+        "csi": 0.218,
         "freq_bias": 1.04,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       },
@@ -559,8 +559,8 @@
         "16": 4.63,
         "17": 4.76,
         "18": 4.98,
-        "19": 4.98,
-        "20": 4.86,
+        "19": 4.97,
+        "20": 4.87,
         "21": 4.77,
         "22": 4.83,
         "23": 4.43
@@ -572,8 +572,8 @@
         "mean_corrected": 1.692,
         "mean_observed": 1.692,
         "sd_corrected": 3.796,
-        "sd_observed": 1.708,
-        "scale": 0.45,
+        "sd_observed": 1.709,
+        "scale": 0.4501,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
         "_why": "the hour-corrected forecast carries 222% of the observed spread, so it is unbiased on average and still too windy at the top."
       }
@@ -603,8 +603,8 @@
         "16": 0.57,
         "17": 0.05,
         "18": -0.33,
-        "19": -0.32,
-        "20": -0.41,
+        "19": -0.33,
+        "20": -0.42,
         "21": -0.44,
         "22": -0.47,
         "23": -0.49
@@ -638,8 +638,8 @@
         "16": 7.67,
         "17": 7.24,
         "18": 7.29,
-        "19": 7.31,
-        "20": 7.17,
+        "19": 7.29,
+        "20": 7.18,
         "21": 6.98,
         "22": 7.02,
         "23": 6.05
@@ -648,7 +648,7 @@
       "min_n_per_hour": 160,
       "diurnal_range": 2.67,
       "variance_match": {
-        "mean_corrected": 4.818,
+        "mean_corrected": 4.817,
         "mean_observed": 4.819,
         "sd_corrected": 8.492,
         "sd_observed": 3.484,
@@ -674,7 +674,7 @@
       },
       "grapeview": {
         "n": 3750,
-        "bias": 4.43,
+        "bias": 4.44,
         "mae": 4.5
       }
     },
