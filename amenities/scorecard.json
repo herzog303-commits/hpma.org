@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-24T00:21:06Z",
-  "n_verified": 114611,
-  "n_pending": 1056,
+  "generated_utc": "2026-12-24T00:38:48Z",
+  "n_verified": 114617,
+  "n_pending": 1055,
   "variables": {
     "surge_ft": {
       "n": 7295,
@@ -42,8 +42,8 @@
     "wind_kt": {
       "n": 4063,
       "bias": 4.52,
-      "mae": 4.6,
-      "rmse": 5.4,
+      "mae": 4.61,
+      "rmse": 5.41,
       "suggested_adjustment": -4.52,
       "bias_by_hour_local": {
         "0": 4.43,
@@ -62,8 +62,8 @@
         "13": 4.65,
         "14": 4.84,
         "15": 4.37,
-        "16": 4.77,
-        "17": 4.79,
+        "16": 4.8,
+        "17": 4.8,
         "18": 4.91,
         "19": 4.9,
         "20": 4.77,
@@ -99,7 +99,7 @@
         "14": 0.49,
         "15": 0.73,
         "16": 0.55,
-        "17": 0.01,
+        "17": 0.0,
         "18": -0.33,
         "19": -0.35,
         "20": -0.46,
@@ -112,21 +112,21 @@
       "_diurnal": "bias_by_hour_local is the SAME bias split by local hour. Where diurnal_range approaches or exceeds the overall bias, a flat correction is the wrong instrument and an hour-of-day correction is warranted."
     },
     "rain_next_hr": {
-      "n": 4062,
+      "n": 4063,
       "brier": 0.118,
-      "base_rate": 0.278,
-      "brier_skill_vs_climo": 0.412,
+      "base_rate": 0.279,
+      "brier_skill_vs_climo": 0.411,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
-      "n_cond": 4062,
+      "n_cond": 4063,
       "brier_cond_climo": 0.208,
       "brier_skill_vs_cond_climo": 0.431,
       "contingency_p50": {
         "hits": 620,
         "false_alarms": 170,
-        "misses": 511,
+        "misses": 512,
         "pod": 0.548,
         "far": 0.215,
-        "csi": 0.477,
+        "csi": 0.476,
         "freq_bias": 0.698,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       }
@@ -309,7 +309,7 @@
       "n": 4062,
       "brier": 0.073,
       "base_rate": 0.071,
-      "brier_skill_vs_climo": -0.112,
+      "brier_skill_vs_climo": -0.111,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "contingency_p50": {
         "hits": 89,
@@ -448,24 +448,24 @@
   "carry_verification": {
     "1h": {
       "tempfix": {
-        "n": 3772,
+        "n": 3773,
         "bias": -0.25,
         "mae": 1.19
       },
       "carry": {
-        "n": 3772,
+        "n": 3773,
         "bias": -0.03,
         "mae": 0.7
       }
     },
     "2h": {
       "tempfix": {
-        "n": 3772,
+        "n": 3773,
         "bias": -0.25,
         "mae": 1.21
       },
       "carry": {
-        "n": 3772,
+        "n": 3773,
         "bias": -0.09,
         "mae": 0.94
       }
@@ -488,8 +488,8 @@
     "raw": {
       "n": 4063,
       "bias": 4.52,
-      "mae": 4.6,
-      "rmse": 5.4,
+      "mae": 4.61,
+      "rmse": 5.41,
       "sd_of_error": 2.96
     },
     "corrected": {
@@ -501,13 +501,13 @@
     },
     "sharpness_pct": 110.5,
     "_note": "paired on identical valid hours. 'corrected' is what the board displays -- hour-of-day de-bias then rescaled to the observed spread -- applied to regional_kt, the same quantity 'raw' logs. sharpness_pct is the corrected forecast's spread against the observed; the point of the rescale was that the hour-corrected wind carried ~158% of it, unbiased on average and still too windy at the top. Near 100 is the target; well under is the shrinkage trap that killed the gradient-boosted attempt.",
-    "mae_change_pct": -75.0
+    "mae_change_pct": -75.1
   },
   "tempfix_verification": {
     "raw": {
       "n": 3923,
       "bias": 0.2,
-      "mae": 1.18,
+      "mae": 1.17,
       "rmse": 1.52
     },
     "corrected": {
@@ -517,13 +517,13 @@
       "rmse": 1.47
     },
     "_note": "paired on identical valid hours, against the MEDIAN OF >=3 STATIONS -- the quantity train_tempfix.py was fitted on. 'raw' is Open-Meteo temperature_2m, the exact input tempfix corrects; it is NOT nc['temp_cove_f'], which already carries its own cove offset and briefly stood in here, making the correction look twice as bad as the forecast it was not correcting. Verifying against the primary station alone would be the same category of error: the primary station has its own microclimate, about 1 F from the network at any hour, and that microclimate is this project's subject rather than model error. If corrected is not better here, the correction is not working in production whatever the backtest said.",
-    "mae_change_pct": -5.1
+    "mae_change_pct": -4.3
   },
   "cove_verification": {
     "_note": "same forecast verified at the cove's own weather stations. This USED to be the contrast against Grapeview in variables{}, but GW2160 went off the air on 2026-09-16 and the live reference moved to the same cove station on 2026-09-21, so the two now share a SOURCE -- though not a SAMPLE, since cove rows shadow only the 0-lead forecasts, which is why the two still differ (1.42 vs 1.77 F when switched). The board corrects its displayed forecast from THIS table, so it is kept as the stable, board-facing contract. Restoring a genuine second site means GW2160 again -- done 2026-10-05, see two_site_verification; it matters because the two-site agreement is what makes the +3 kt wind bias a finding rather than a siting artifact.",
     "wind_kt": {
       "n": 4060,
-      "bias": 4.51,
+      "bias": 4.52,
       "mae": 4.6,
       "rmse": 5.4,
       "bias_by_hour_local": {
@@ -543,8 +543,8 @@
         "13": 4.64,
         "14": 4.69,
         "15": 4.38,
-        "16": 4.73,
-        "17": 4.79,
+        "16": 4.76,
+        "17": 4.8,
         "18": 4.91,
         "19": 4.9,
         "20": 4.77,
@@ -560,7 +560,7 @@
         "mean_observed": 1.714,
         "sd_corrected": 3.79,
         "sd_observed": 1.71,
-        "scale": 0.4511,
+        "scale": 0.451,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
         "_why": "the hour-corrected forecast carries 222% of the observed spread, so it is unbiased on average and still too windy at the top."
       }
@@ -588,7 +588,7 @@
         "14": 0.52,
         "15": 0.77,
         "16": 0.55,
-        "17": 0.01,
+        "17": 0.0,
         "18": -0.33,
         "19": -0.35,
         "20": -0.46,
@@ -622,8 +622,8 @@
         "13": 8.32,
         "14": 8.85,
         "15": 8.18,
-        "16": 7.8,
-        "17": 7.33,
+        "16": 7.85,
+        "17": 7.35,
         "18": 7.21,
         "19": 7.19,
         "20": 7.0,
@@ -635,11 +635,11 @@
       "min_n_per_hour": 160,
       "diurnal_range": 3.13,
       "variance_match": {
-        "mean_corrected": 4.871,
-        "mean_observed": 4.871,
+        "mean_corrected": 4.872,
+        "mean_observed": 4.872,
         "sd_corrected": 8.472,
         "sd_observed": 3.494,
-        "scale": 0.4125,
+        "scale": 0.4124,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
         "_why": "the hour-corrected forecast carries 242% of the observed spread, so it is unbiased on average and still too windy at the top."
       }
@@ -651,7 +651,7 @@
       "grapeview_all": {
         "n": 3760,
         "bias": 4.47,
-        "mae": 4.51
+        "mae": 4.52
       },
       "n_paired": 3757,
       "cove": {
@@ -687,13 +687,13 @@
   "rain_truth": {
     "_note": "rain_next_hr is verified against the COVE's own gauges from switched_utc, on what they collected: one gauge up >= 0.02 in in the hour, or two gauges up at all. Until 2026-10-17 it read the gauges' hourly peak RATE, which counted single 0.01 in tips and hours with nothing collected (9% of hours 'wet' in a dry spell, against 1% on the totals); every row since switched_utc was rescored then. Before switched_utc it was GW2160 and then KSHN/KOLM METAR, 20+ km away, which disagreed with the cove on 11.5% of hours over 2025-26. variables.rain_next_hr therefore steps on that date. 'regional' keeps scoring the same forecasts against the old truth so the step can be read across.",
     "switched_utc": "2026-10-05T08:00:00Z",
-    "n_paired": 4062,
+    "n_paired": 4063,
     "cove": {
-      "brier": 0.1182,
-      "base_rate": 0.278
+      "brier": 0.1183,
+      "base_rate": 0.279
     },
     "regional": {
-      "brier": 0.1209,
+      "brier": 0.121,
       "base_rate": 0.269
     },
     "disagree": 492
