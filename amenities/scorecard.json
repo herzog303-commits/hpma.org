@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-26T02:28:54Z",
-  "n_verified": 115260,
-  "n_pending": 1028,
+  "generated_utc": "2026-12-26T02:45:40Z",
+  "n_verified": 115268,
+  "n_pending": 1027,
   "variables": {
     "surge_ft": {
       "n": 7337,
@@ -28,7 +28,7 @@
         "15": -0.08,
         "16": -0.11,
         "17": -0.1,
-        "18": -0.13,
+        "18": -0.14,
         "19": -0.18,
         "20": -0.22,
         "21": -0.24,
@@ -260,12 +260,12 @@
       "_note": "The SAME Open-Meteo cloud_cover forecast as cloud_pct, verified against the GOES-18 cloud mask over the cove (nearest scan within 45 min), which sees cloud at every height. Where cloud_pct is much worse than this, the difference is high cloud the airfields cannot see. The mask misses thin fog, so neither truth is complete on its own."
     },
     "sky_clear_3h": {
-      "n": 4088,
+      "n": 4089,
       "brier": 0.084,
       "base_rate": 0.129,
       "brier_skill_vs_climo": 0.252,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
-      "n_cond": 4088,
+      "n_cond": 4089,
       "brier_cond_climo": 0.117,
       "brier_skill_vs_cond_climo": 0.281,
       "contingency_p50": {
@@ -285,12 +285,12 @@
       "_note": "P(sky clear in 3 h). Fitted, not calibrated: an ensemble of three NWP cloud forecasts plus the observed sky three hours earlier, the layered low/mid/high cloud over the cove, wind regime, pressure, season and hour. Truth is the median METAR cloud fraction across KSHN/KOLM/KTCM/KPWT -- regional, which is acceptable because cloud is synoptic-scale where our rain is not. This is NOT the fog-on-the-water question; that is burnoff.py's, and it uses different instruments for good reason.",
       "_health": "REPLACED 2026-09-24. Rows up to that date came from a GOES binary mapped through a rolling calibration and scored -0.83 in the calibrated era; they are pooled here and drag the number down. The cause was never the calibration -- the TRUTH lived in goes_log.jsonl, eight days deep, so the predictor could be hedged but never fitted. Truth now comes from the median METAR cloud fraction across four airfields, which has five years, and the forecast comes from skyclear.json: 33,310 hours, leave-one-year-out Brier 0.0825, AUC 0.953, skill +0.655. Persistence alone -- the observed sky three hours earlier -- is worth +0.549 of that and the old version did not use it. Read the post-2026-09-24 rows; the pooled figure is two different variables added together.",
       "since_refit": {
-        "n": 4088,
+        "n": 4089,
         "base_rate": 0.129,
         "brier": 0.0838,
         "brier_skill_vs_climo": 0.252,
         "_note": "fitted model against a METAR target, from 2026-09-25. The pooled number above still carries the retired GOES-based rows.",
-        "n_cond": 4088,
+        "n_cond": 4089,
         "brier_cond_climo": 0.117,
         "brier_skill_vs_cond_climo": 0.281,
         "contingency_p50": {
@@ -306,19 +306,19 @@
       }
     },
     "sky_clear_3h_sat": {
-      "n": 4088,
+      "n": 4089,
       "brier": 0.071,
-      "base_rate": 0.071,
-      "brier_skill_vs_climo": -0.073,
+      "base_rate": 0.072,
+      "brier_skill_vs_climo": -0.071,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "contingency_p50": {
         "hits": 89,
         "false_alarms": 177,
-        "misses": 203,
-        "pod": 0.305,
+        "misses": 204,
+        "pod": 0.304,
         "far": 0.665,
-        "csi": 0.19,
-        "freq_bias": 0.911,
+        "csi": 0.189,
+        "freq_bias": 0.908,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       },
       "_note": "The SAME P(clear in 3 h) as sky_clear_3h, scored against the GOES cloud mask (nearest scan within 45 min, under 25%) instead of the airfield METARs it was fitted on. METAR cannot see cloud above 12,000 ft, so this is the 'is the sky actually clear' reading. First look (2026-09-29, 447 hours since the refit): skill +0.50 against METAR, +0.03 against the satellite; the truths disagreed on 23% of hours, 100 of 103 of them airfields-clear under satellite cloud. Not shown on the board."
@@ -472,12 +472,12 @@
     },
     "3h": {
       "tempfix": {
-        "n": 3798,
+        "n": 3799,
         "bias": -0.26,
         "mae": 1.24
       },
       "carry": {
-        "n": 3798,
+        "n": 3799,
         "bias": -0.15,
         "mae": 1.09
       }
@@ -556,7 +556,7 @@
       "min_n_per_hour": 161,
       "diurnal_range": 1.13,
       "variance_match": {
-        "mean_corrected": 1.807,
+        "mean_corrected": 1.808,
         "mean_observed": 1.807,
         "sd_corrected": 3.847,
         "sd_observed": 1.739,
@@ -625,7 +625,7 @@
         "16": 8.19,
         "17": 7.67,
         "18": 7.58,
-        "19": 7.48,
+        "19": 7.49,
         "20": 7.33,
         "21": 7.08,
         "22": 7.18,
@@ -637,7 +637,7 @@
       "variance_match": {
         "mean_corrected": 5.083,
         "mean_observed": 5.083,
-        "sd_corrected": 8.627,
+        "sd_corrected": 8.626,
         "sd_observed": 3.596,
         "scale": 0.4169,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
@@ -649,36 +649,36 @@
     "_note": "The 0-lead wind and temperature forecasts verified at the cove (its own weather station) and at Grapeview (GW2160 via CWOP, 4.5 km W) on the same hours. Restored 2026-10-05 when aprsis.py's silence-guard bug was fixed; Grapeview rows start then. If the model's wind bias is about the same at both, it is the model; if it differs, it is siting.",
     "wind_kt": {
       "grapeview_all": {
-        "n": 3804,
+        "n": 3805,
         "bias": 4.63,
         "mae": 4.67
       },
-      "n_paired": 3801,
+      "n_paired": 3802,
       "cove": {
-        "n": 3801,
+        "n": 3802,
         "bias": 4.62,
         "mae": 4.7
       },
       "grapeview": {
-        "n": 3801,
+        "n": 3802,
         "bias": 4.63,
         "mae": 4.67
       }
     },
     "temp_f": {
       "grapeview_all": {
-        "n": 3804,
+        "n": 3805,
         "bias": 0.12,
         "mae": 0.58
       },
-      "n_paired": 3804,
+      "n_paired": 3805,
       "cove": {
-        "n": 3804,
+        "n": 3805,
         "bias": -0.17,
         "mae": 0.61
       },
       "grapeview": {
-        "n": 3804,
+        "n": 3805,
         "bias": 0.12,
         "mae": 0.58
       }
@@ -693,10 +693,10 @@
       "base_rate": 0.293
     },
     "regional": {
-      "brier": 0.1174,
+      "brier": 0.1172,
       "base_rate": 0.28
     },
-    "disagree": 485
+    "disagree": 484
   },
   "bakeoff": {
     "_note": "same variable, lead, and obs across sources; lowest rmse wins. _vs_default: on hours the default (Open-Meteo best_match = HRRR here) was scored too, how often each source beat it, tied (within 0.05), and was the best of all sources",
