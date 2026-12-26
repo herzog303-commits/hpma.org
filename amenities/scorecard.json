@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-26T15:29:20Z",
-  "n_verified": 115459,
+  "generated_utc": "2026-12-26T15:46:47Z",
+  "n_verified": 115461,
   "n_pending": 1014,
   "variables": {
     "surge_ft": {
@@ -41,10 +41,10 @@
     },
     "wind_kt": {
       "n": 4098,
-      "bias": 4.67,
-      "mae": 4.75,
+      "bias": 4.68,
+      "mae": 4.76,
       "rmse": 5.57,
-      "suggested_adjustment": -4.67,
+      "suggested_adjustment": -4.68,
       "bias_by_hour_local": {
         "0": 4.59,
         "1": 4.67,
@@ -53,8 +53,8 @@
         "4": 4.82,
         "5": 4.77,
         "6": 4.86,
-        "7": 4.58,
-        "8": 4.23,
+        "7": 4.65,
+        "8": 4.24,
         "9": 3.99,
         "10": 4.04,
         "11": 4.15,
@@ -89,8 +89,8 @@
         "4": -0.29,
         "5": -0.25,
         "6": -0.25,
-        "7": -0.26,
-        "8": -0.15,
+        "7": -0.25,
+        "8": -0.16,
         "9": -0.0,
         "10": -0.14,
         "11": -0.04,
@@ -121,13 +121,13 @@
       "brier_cond_climo": 0.215,
       "brier_skill_vs_cond_climo": 0.462,
       "contingency_p50": {
-        "hits": 697,
+        "hits": 698,
         "false_alarms": 162,
         "misses": 507,
         "pod": 0.579,
-        "far": 0.189,
-        "csi": 0.51,
-        "freq_bias": 0.713,
+        "far": 0.188,
+        "csi": 0.511,
+        "freq_bias": 0.714,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       }
     },
@@ -267,7 +267,7 @@
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "n_cond": 4096,
       "brier_cond_climo": 0.119,
-      "brier_skill_vs_cond_climo": 0.276,
+      "brier_skill_vs_cond_climo": 0.275,
       "contingency_p50": {
         "hits": 169,
         "false_alarms": 98,
@@ -292,7 +292,7 @@
         "_note": "fitted model against a METAR target, from 2026-09-25. The pooled number above still carries the retired GOES-based rows.",
         "n_cond": 4096,
         "brier_cond_climo": 0.119,
-        "brier_skill_vs_cond_climo": 0.276,
+        "brier_skill_vs_cond_climo": 0.275,
         "contingency_p50": {
           "hits": 169,
           "false_alarms": 98,
@@ -450,7 +450,7 @@
       "tempfix": {
         "n": 3808,
         "bias": -0.26,
-        "mae": 1.17
+        "mae": 1.18
       },
       "carry": {
         "n": 3808,
@@ -460,12 +460,12 @@
     },
     "2h": {
       "tempfix": {
-        "n": 3806,
+        "n": 3807,
         "bias": -0.25,
         "mae": 1.2
       },
       "carry": {
-        "n": 3806,
+        "n": 3807,
         "bias": -0.09,
         "mae": 0.93
       }
@@ -487,8 +487,8 @@
   "windfix_verification": {
     "raw": {
       "n": 4098,
-      "bias": 4.67,
-      "mae": 4.75,
+      "bias": 4.68,
+      "mae": 4.76,
       "rmse": 5.57,
       "sd_of_error": 3.03
     },
@@ -497,9 +497,9 @@
       "bias": 0.38,
       "mae": 1.18,
       "rmse": 1.64,
-      "sd_of_error": 1.59
+      "sd_of_error": 1.6
     },
-    "sharpness_pct": 109.1,
+    "sharpness_pct": 109.2,
     "_note": "paired on identical valid hours. 'corrected' is what the board displays -- hour-of-day de-bias then rescaled to the observed spread -- applied to regional_kt, the same quantity 'raw' logs. sharpness_pct is the corrected forecast's spread against the observed; the point of the rescale was that the hour-corrected wind carried ~158% of it, unbiased on average and still too windy at the top. Near 100 is the target; well under is the shrinkage trap that killed the gradient-boosted attempt.",
     "mae_change_pct": -75.2
   },
@@ -513,19 +513,19 @@
     "corrected": {
       "n": 3958,
       "bias": -0.27,
-      "mae": 1.11,
+      "mae": 1.12,
       "rmse": 1.48
     },
     "_note": "paired on identical valid hours, against the MEDIAN OF >=3 STATIONS -- the quantity train_tempfix.py was fitted on. 'raw' is Open-Meteo temperature_2m, the exact input tempfix corrects; it is NOT nc['temp_cove_f'], which already carries its own cove offset and briefly stood in here, making the correction look twice as bad as the forecast it was not correcting. Verifying against the primary station alone would be the same category of error: the primary station has its own microclimate, about 1 F from the network at any hour, and that microclimate is this project's subject rather than model error. If corrected is not better here, the correction is not working in production whatever the backtest said.",
-    "mae_change_pct": -4.3
+    "mae_change_pct": -3.4
   },
   "cove_verification": {
     "_note": "same forecast verified at the cove's own weather stations. This USED to be the contrast against Grapeview in variables{}, but GW2160 went off the air on 2026-09-16 and the live reference moved to the same cove station on 2026-09-21, so the two now share a SOURCE -- though not a SAMPLE, since cove rows shadow only the 0-lead forecasts, which is why the two still differ (1.42 vs 1.77 F when switched). The board corrects its displayed forecast from THIS table, so it is kept as the stable, board-facing contract. Restoring a genuine second site means GW2160 again -- done 2026-10-05, see two_site_verification; it matters because the two-site agreement is what makes the +3 kt wind bias a finding rather than a siting artifact.",
     "wind_kt": {
       "n": 4095,
       "bias": 4.67,
-      "mae": 4.74,
-      "rmse": 5.56,
+      "mae": 4.75,
+      "rmse": 5.57,
       "bias_by_hour_local": {
         "0": 4.59,
         "1": 4.67,
@@ -534,8 +534,8 @@
         "4": 4.82,
         "5": 4.77,
         "6": 4.86,
-        "7": 4.58,
-        "8": 4.23,
+        "7": 4.65,
+        "8": 4.24,
         "9": 3.99,
         "10": 4.04,
         "11": 4.17,
@@ -558,9 +558,9 @@
       "variance_match": {
         "mean_corrected": 1.813,
         "mean_observed": 1.812,
-        "sd_corrected": 3.85,
+        "sd_corrected": 3.854,
         "sd_observed": 1.734,
-        "scale": 0.4504,
+        "scale": 0.4499,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
         "_why": "the hour-corrected forecast carries 222% of the observed spread, so it is unbiased on average and still too windy at the top."
       }
@@ -578,8 +578,8 @@
         "4": -0.29,
         "5": -0.25,
         "6": -0.25,
-        "7": -0.26,
-        "8": -0.15,
+        "7": -0.25,
+        "8": -0.16,
         "9": -0.0,
         "10": -0.14,
         "11": -0.05,
@@ -602,9 +602,9 @@
     },
     "wind_gust_kt": {
       "n": 4098,
-      "bias": 7.11,
-      "mae": 7.49,
-      "rmse": 9.81,
+      "bias": 7.12,
+      "mae": 7.5,
+      "rmse": 9.82,
       "bias_by_hour_local": {
         "0": 6.22,
         "1": 6.27,
@@ -613,8 +613,8 @@
         "4": 6.36,
         "5": 6.73,
         "6": 7.22,
-        "7": 6.47,
-        "8": 6.44,
+        "7": 6.61,
+        "8": 6.45,
         "9": 6.38,
         "10": 7.23,
         "11": 7.14,
@@ -637,9 +637,9 @@
       "variance_match": {
         "mean_corrected": 5.102,
         "mean_observed": 5.103,
-        "sd_corrected": 8.622,
+        "sd_corrected": 8.628,
         "sd_observed": 3.584,
-        "scale": 0.4157,
+        "scale": 0.4154,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
         "_why": "the hour-corrected forecast carries 241% of the observed spread, so it is unbiased on average and still too windy at the top."
       }
@@ -651,13 +651,13 @@
       "grapeview_all": {
         "n": 3818,
         "bias": 4.65,
-        "mae": 4.69
+        "mae": 4.7
       },
       "n_paired": 3815,
       "cove": {
         "n": 3815,
-        "bias": 4.64,
-        "mae": 4.72
+        "bias": 4.65,
+        "mae": 4.73
       },
       "grapeview": {
         "n": 3815,
