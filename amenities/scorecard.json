@@ -1,10 +1,10 @@
 {
-  "generated_utc": "2026-12-29T09:34:24Z",
-  "n_verified": 116876,
-  "n_pending": 968,
+  "generated_utc": "2026-12-29T09:51:55Z",
+  "n_verified": 116875,
+  "n_pending": 970,
   "variables": {
     "surge_ft": {
-      "n": 7409,
+      "n": 7408,
       "bias": -0.35,
       "mae": 0.44,
       "rmse": 0.55,
@@ -47,7 +47,7 @@
       "suggested_adjustment": -4.73,
       "bias_by_hour_local": {
         "0": 4.48,
-        "1": 4.71,
+        "1": 4.7,
         "2": 4.82,
         "3": 4.9,
         "4": 4.84,
@@ -113,9 +113,9 @@
     },
     "rain_next_hr": {
       "n": 4159,
-      "brier": 0.117,
+      "brier": 0.118,
       "base_rate": 0.307,
-      "brier_skill_vs_climo": 0.448,
+      "brier_skill_vs_climo": 0.447,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "n_cond": 4159,
       "brier_cond_climo": 0.221,
@@ -279,8 +279,8 @@
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       },
       "calibration": {
-        "0.0": 0.132,
-        "1.0": 0.119
+        "0.0": 0.13,
+        "1.0": 0.118
       },
       "_note": "P(sky clear in 3 h). Fitted, not calibrated: an ensemble of three NWP cloud forecasts plus the observed sky three hours earlier, the layered low/mid/high cloud over the cove, wind regime, pressure, season and hour. Truth is the median METAR cloud fraction across KSHN/KOLM/KTCM/KPWT -- regional, which is acceptable because cloud is synoptic-scale where our rain is not. This is NOT the fog-on-the-water question; that is burnoff.py's, and it uses different instruments for good reason.",
       "_health": "REPLACED 2026-09-24. Rows up to that date came from a GOES binary mapped through a rolling calibration and scored -0.83 in the calibrated era; they are pooled here and drag the number down. The cause was never the calibration -- the TRUTH lived in goes_log.jsonl, eight days deep, so the predictor could be hedged but never fitted. Truth now comes from the median METAR cloud fraction across four airfields, which has five years, and the forecast comes from skyclear.json: 33,310 hours, leave-one-year-out Brier 0.0825, AUC 0.953, skill +0.655. Persistence alone -- the observed sky three hours earlier -- is worth +0.549 of that and the old version did not use it. Read the post-2026-09-24 rows; the pooled figure is two different variables added together.",
@@ -464,7 +464,7 @@
       },
       "carry": {
         "n": 3869,
-        "bias": -0.07,
+        "bias": -0.08,
         "mae": 0.93
       }
     },
@@ -526,7 +526,7 @@
       "rmse": 5.63,
       "bias_by_hour_local": {
         "0": 4.48,
-        "1": 4.71,
+        "1": 4.7,
         "2": 4.82,
         "3": 4.9,
         "4": 4.84,
@@ -554,10 +554,10 @@
       "min_n_per_hour": 164,
       "diurnal_range": 0.96,
       "variance_match": {
-        "mean_corrected": 1.829,
-        "mean_observed": 1.828,
-        "sd_corrected": 3.955,
-        "sd_observed": 1.791,
+        "mean_corrected": 1.83,
+        "mean_observed": 1.829,
+        "sd_corrected": 3.954,
+        "sd_observed": 1.79,
         "scale": 0.4528,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
         "_why": "the hour-corrected forecast carries 221% of the observed spread, so it is unbiased on average and still too windy at the top."
@@ -605,8 +605,8 @@
       "rmse": 9.94,
       "bias_by_hour_local": {
         "0": 6.04,
-        "1": 6.3,
-        "2": 6.56,
+        "1": 6.32,
+        "2": 6.57,
         "3": 6.73,
         "4": 6.23,
         "5": 6.62,
@@ -633,11 +633,11 @@
       "min_n_per_hour": 164,
       "diurnal_range": 3.08,
       "variance_match": {
-        "mean_corrected": 5.164,
-        "mean_observed": 5.165,
-        "sd_corrected": 8.851,
-        "sd_observed": 3.713,
-        "scale": 0.4195,
+        "mean_corrected": 5.165,
+        "mean_observed": 5.166,
+        "sd_corrected": 8.85,
+        "sd_observed": 3.712,
+        "scale": 0.4194,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
         "_why": "the hour-corrected forecast carries 238% of the observed spread, so it is unbiased on average and still too windy at the top."
       }
@@ -687,11 +687,11 @@
     "switched_utc": "2026-10-05T08:00:00Z",
     "n_paired": 4159,
     "cove": {
-      "brier": 0.1175,
+      "brier": 0.1176,
       "base_rate": 0.307
     },
     "regional": {
-      "brier": 0.1164,
+      "brier": 0.1165,
       "base_rate": 0.29
     },
     "disagree": 486
