@@ -194,7 +194,7 @@ page("about/index.html", "About the Pointe", "About the Pointe",
     <div class="prose">
       <p>Hartstene Pointe is a unique community located on the northern tip of Harstine Island, set within a verdant forest, and surrounded on three sides by the waters of Puget Sound. The Pointe is approximately 215 acres in size and is situated about 18 miles northeast of the City of Shelton in Mason County, Washington.</p>
       <figure><img src="../assets/img/amenities/entrance-sign.jpg" alt="The Hartstene Pointe entrance sign"><figcaption>The entrance to Hartstene Pointe.</figcaption></figure>
-      <p>In 1970 Weyerhaeuser established Hartstene Pointe as a not-for-profit corporation. While Hartstene Pointe was originally planned to be a recreational community, a significant number of the homes serve as primary residences today. The Pointe consists of <strong>532 private residential lots</strong>, 90 of which are condominium &ldquo;Island Houses&rdquo;, along with a private road system, a 6,000&nbsp;sq.&nbsp;ft. Clubhouse, a swimming pool and hot tub, three tennis courts, a basketball court, a pickleball court, about 5.5 miles of walking trails, a 110-slip marina, a boat launch, picnic areas and 3.5 miles of private beach.</p>
+      <p>In 1970 Weyerhaeuser established Hartstene Pointe as a not-for-profit corporation. While Hartstene Pointe was originally planned to be a recreational community, a significant number of the homes serve as primary residences today. The Pointe consists of <strong>532 private residential lots</strong>, 90 of which are &ldquo;Island Houses&rdquo; (duplex-style homes, each individually owned), along with a private road system, a 6,000&nbsp;sq.&nbsp;ft. Clubhouse, a swimming pool and hot tub, three tennis courts, a basketball court, a pickleball court, about 5.5 miles of walking trails, a 110-slip marina, a boat launch, picnic areas and 3.5 miles of private beach.</p>
       <p>Decades on, Hartstene Pointe remains heavily wooded with Douglas fir, hemlock, cedar, madrona, maple and various other deciduous trees. The area is also home to a significant population of birds, deer and raccoons, and bald eagles have been sighted along the water's edge. Along its perimeter, Hartstene Pointe gives magnificent views of Puget Sound, Mt. Rainier and the Olympic Mountains.</p>
 
       <h2>HPMA, the organization</h2>
@@ -480,7 +480,7 @@ amenity("clubhouse.html","Clubhouse","Clubhouse","assets/img/amenities/clubhouse
       <figure><img src="../assets/img/pages/aerial-clubhouse.jpg" alt="Aerial view of the Clubhouse, pool and tennis courts"><figcaption>The Clubhouse, pool, spa and tennis courts, tucked into the forest.</figcaption></figure>
       <h3>Our Clubhouse offers</h3>
       <ul>
-        <li>Manager and business office (for residents)</li>
+        <li>Manager and business office</li>
         <li>Multi-purpose room, activities, meetings, ping pong, pool, chess and checkers</li>
         <li>Library, books, magazines, DVDs and puzzles</li>
         <li>Kitchen (for scheduled events)</li>
@@ -492,15 +492,14 @@ amenity("clubhouse.html","Clubhouse","Clubhouse","assets/img/amenities/clubhouse
       </ul>
       <p style="font-size:14px;color:var(--rock)">Children 12 and under must be supervised by an adult.</p>
       <h2>The Library</h2>
-      <p>The Library is full of great reads, ranging from children's books and non-fiction to magazines and classic novels. All books are donated and may be checked out by all Pointe residents and their guests on an honor system. There are also games, puzzles and DVD and VCR movies. A team of volunteers maintains the Library for the benefit of the community.</p>
+      <p>The Library is full of great reads, ranging from children's books and non-fiction to magazines and classic novels. All books are donated and may be checked out by the Pointe community and invited guests on an honor system. There are also games, puzzles and DVD and VCR movies. A team of volunteers maintains the Library for the benefit of the community.</p>
       <figure><img src="../assets/img/pages/library.jpg" alt="The library inside the Hartstene Pointe Clubhouse"><figcaption>The community library, maintained by resident volunteers.</figcaption></figure>
     </div>
     <aside class="aside">
       <h4>Clubhouse hours</h4>
       <div class="hours-box">
-        <div class="row"><span><b>Winter</b><br>Mon&ndash;Sun</span><span>8am&ndash;5pm</span></div>
-        <div class="row"><span><b>Summer</b><br>Sun&ndash;Thu</span><span>8am&ndash;9pm</span></div>
-        <div class="row"><span><b>Summer</b><br>Fri&ndash;Sat</span><span>8am&ndash;10pm</span></div>
+        <div class="row"><span><b>Winter</b><br>Mon&ndash;Sun</span><span>8am&ndash;8pm</span></div>
+        <div class="row"><span><b>Summer</b><br>Mon&ndash;Sun</span><span>8am&ndash;10pm</span></div>
       </div>
       <p style="margin-top:16px;font-size:13px;color:var(--rock)">Hours are seasonal; check posted notices for holiday changes.</p>
     </aside>
@@ -510,7 +509,7 @@ amenity("pool-spa.html","Pool &amp; Spa","Pool &amp; Spa","assets/img/amenities/
  "A swimming pool and hot tub, steps from the Clubhouse, no reservation required.",
  """  <section class="article"><div class="wrap"><div class="split">
     <div class="prose">
-      <p>The pool and spa sit just behind the Clubhouse and are open to residents and their guests from around Memorial Day through Labor Day. Come in from the parking lot west of the Clubhouse, and sign in when you arrive.</p>
+      <p>The pool and spa sit just behind the Clubhouse and are open to the Pointe community and invited guests from around Memorial Day through Labor Day. Come in from the parking lot west of the Clubhouse, and sign in when you arrive.</p>
       <h3>Good to know</h3>
       <ul>
         <li>There is no lifeguard on duty; everyone swims at their own risk.</li>
@@ -652,7 +651,7 @@ amenity("outdoor-recreation.html","Outdoor Recreation","Outdoor Recreation","ass
 amenity("picnic-shelters.html","Picnic Shelters","Picnic Shelters","assets/img/pages/spit-firepit.jpg",
  "Facilities for picnics, gatherings, or just a spot to relax and enjoy nature.",
  """  <section class="article"><div class="wrap"><div class="prose">
-    <p>Enjoy our many facilities for picnics, gatherings, or just a spot to relax. The shelters and picnic areas are for residents and their invited guests. Four of these areas have covered shelters with fireplaces: North Beach, the Marina, the Clubhouse gazebo, and north of the Spit tennis courts. For current owners, shelters can be reserved through the amenity booking service in the <a href="https://app.condocontrol.com/login" target="_blank" rel="noopener">Owner Portal</a>; reservations are non-exclusive, so a reserved shelter remains available to other residents and their invited guests. Restrooms are available near all of the shelters.</p>
+    <p>Enjoy our many facilities for picnics, gatherings, or just a spot to relax. The shelters and picnic areas are for the Pointe community and invited guests. Four of these areas have covered shelters with fireplaces: North Beach, the Marina, the Clubhouse gazebo, and north of the Spit tennis courts. For current owners, shelters can be reserved through the amenity booking service in the <a href="https://app.condocontrol.com/login" target="_blank" rel="noopener">Owner Portal</a>; reservations are non-exclusive, so a reserved shelter remains available to others in the Pointe community and their invited guests. Restrooms are available near all of the shelters.</p>
     <h2>North Beach</h2>
     <p>Our largest picnic area, with a covered fireplace, running water, propane barbeque, sink, stovetop, electrical outlet and picnic tables. Horseshoe pits, swings and restrooms are nearby.</p>
     <div class="figrow two">
@@ -674,12 +673,12 @@ amenity("trails.html","Trails","Trails","assets/img/amenities/trails.jpg",
  "About 5.5 miles of marked trails through the major ravines and along the east and west banks.",
  """  <section class="article"><div class="wrap"><div class="split">
     <div class="prose">
-      <p>Enjoy our trails, through the major ravines and along the east and west banks. Trail maps are available at the office, and the trails are clearly marked with signage.</p>
+      <p>Enjoy our trails, through the major ravines and along the east and west banks. Trail maps are available at the office, and the trails are clearly marked with signage. The hours posted on the trail signs are dawn to dusk.</p>
       <h3>Before you set out</h3>
       <ul>
         <li>The bluffs are actively eroding in places. Where you see a guard rail, it marks a spot to keep well back from, so please stay on the trail.</li>
         <li>Expect roots and loose rock underfoot. Bring water, and a walking companion is always a good idea.</li>
-        <li>The trails are for walking, so please leave bikes and motorized vehicles off them, and keep dogs on leash.</li>
+        <li>All of our trails are for walking only, so please leave bikes and motorized vehicles off them, and keep dogs on leash.</li>
       </ul>
 
       <figure><a href="../assets/docs/pointe-map.pdf" target="_blank" rel="noopener"><img src="../assets/img/pages/pointe-map.jpg" width="1800" height="1165" alt="Illustrated map of Hartstene Pointe showing streets, walking trails, beaches, the marina, the lagoon and shared amenities"></a><figcaption>Our new map of the Pointe. Select it to open a full-size, printable copy (11&times;17 PDF).</figcaption></figure>
@@ -692,7 +691,7 @@ amenity("trails.html","Trails","Trails","assets/img/amenities/trails.jpg",
       <h3>Indian Cove Trail</h3>
       <p>Park at the Clubhouse and walk down Pointes Drive West to the trailhead. Enjoy the ferny walk downhill to the bridge and across to the marina. Bring a snack and watch the marina at rest before retracing your steps up to Promontory Road.</p>
       <h3>East Bluff Trail</h3>
-      <p>A mostly level trail, soft and spongy underfoot and open enough to see many forest and water birds. There are views across the water to Mount Rainier and benches to sit upon. Its northern end accesses the spit, or take the Lagoon Trail to North Beach and pick up the West Bluff Trail.</p>
+      <p>Flat and gravel between Portage Road and Bos&rsquo;n Road; the rest is not gravel. Please stay on the path to protect the grass. The trail is open enough to see many forest and water birds. There are views across the water to Mount Rainier and benches to sit upon. Its northern end accesses the spit, or take the Lagoon Trail to North Beach and pick up the West Bluff Trail.</p>
       <h3>Cutty Sark &amp; Deep Ravine Trails</h3>
       <p>Multiple access points along Nantucket and Pointes Drive East reach the ravine, South Lagoon and South Beach. This is as close to an old-growth environment as we have at the Pointe, old trees, moss and a creek, with little development.</p>
     </div>
@@ -773,9 +772,9 @@ amenity("wildlife.html","Wildlife","Wildlife &amp; Habitat","assets/img/amenitie
 page("visiting/index.html", "Visiting the Pointe", "Visiting the Pointe",
      [home_link(), "Visiting"],
      herobg="assets/img/pages/beach-evening.jpg",
-     lede="How we care for the Pointe together: the essentials for all residents and their guests.",
+     lede="How we care for the Pointe together: the essentials for everyone who spends time here, family and guests alike.",
      body="""  <section class="article"><div class="wrap"><div class="prose">
-    <p>The Pointe is a quiet, wooded community wrapped in three and a half miles of private beach, and a little shared care keeps it that way for everyone, neighbors, guests and the deer and eagles alike. These notes apply to all residents and their guests.</p>
+    <p>The Pointe is a quiet, wooded community wrapped in three and a half miles of private beach, and a little shared care keeps it that way for everyone, neighbors, guests and the deer and eagles alike. These notes apply to everyone who spends time here, family and guests alike.</p>
 
     <h2>Settling in</h2>
     <ul>
@@ -882,7 +881,7 @@ page("community/considering-the-pointe.html", "Considering the Pointe", "Conside
       <p>If you are considering a home at Hartstene Pointe, this page is here to help you understand the community and how it works. The Association does not sell or list homes and cannot discuss specific properties; for homes on the market, please work with a licensed real estate professional. What we can do is explain what it means to own here.</p>
 
       <h2>What Hartstene Pointe is</h2>
-      <p>Hartstene Pointe is a <strong>private, gated community</strong> on the northern tip of Harstine Island in Mason County, Washington, reached by a toll-free bridge off Highway 3 with no ferry to schedule. Established by Weyerhaeuser as a not-for-profit corporation in 1970, it is made up of 532 home sites, including the Island House condominiums, spread across roughly 215 wooded acres and surrounded on three sides by the waters of Puget Sound. Once planned mainly as a recreational retreat, the Pointe today is a mix of full-time residents and seasonal owners.</p>
+      <p>Hartstene Pointe is a <strong>private, gated community</strong> on the northern tip of Harstine Island in Mason County, Washington, reached by a toll-free bridge off Highway 3 with no ferry to schedule. Established by Weyerhaeuser as a not-for-profit corporation in 1970, it is made up of 532 home sites, including 90 Island Houses (duplex-style homes, each individually owned), spread across roughly 215 wooded acres and surrounded on three sides by the waters of Puget Sound. Once planned mainly as a recreational retreat, the Pointe today is a mix of full-time residents and seasonal owners.</p>
 
       <h2>How the community works</h2>
       <p>Every owner is a member of the Hartstene Pointe Maintenance Association. The community is governed by a seven-member Board of Directors elected by owners, and run day to day by a professional General Manager with office, patrol and maintenance staff. Ownership comes with both a voice in how the Pointe is run and a shared responsibility to help care for it. There is more on the <a href="../governance/">Governance</a> page.</p>
@@ -929,7 +928,7 @@ page("community/considering-the-pointe.html", "Considering the Pointe", "Conside
       <div class="info-row"><b>Location</b><span>North tip of Harstine Island, Mason County, WA</span></div>
       <div class="info-row"><b>Access</b><span>Toll-free bridge off Highway 3, no ferry</span></div>
       <div class="info-row"><b>Established</b><span>1970, not-for-profit corporation</span></div>
-      <div class="info-row"><b>Home sites</b><span>532, including Island House condominiums</span></div>
+      <div class="info-row"><b>Home sites</b><span>532, including 90 duplex-style Island Houses</span></div>
       <div class="info-row"><b>Setting</b><span>About 215 wooded acres, water on three sides</span></div>
       <div class="info-row"><b>Governance</b><span>Seven-member elected Board and a professional manager</span></div>
       <div class="info-row"><b>Nearest town</b><span>Shelton, about 18 miles</span></div>
@@ -1036,7 +1035,7 @@ _total = sum(len(a["photos"]) for a in ALBUMS)
 page("photos/index.html", "Photos", "Photo Gallery",
      [home_link(), "Photos"],
      herobg="assets/img/heroes/rainier-pink-sunset.jpg",
-     lede=f"Scenes from around the Pointe, contributed by residents over the years: {_total} photographs across {len(ALBUMS)} albums. Click any photo to view it larger.",
+     lede=f"Scenes from around the Pointe, contributed by the Pointe community over the years: {_total} photographs across {len(ALBUMS)} albums. Click any photo to view it larger.",
      body=f'  <div class="album-jump"><div class="wrap"><span>Albums:</span> {_jump}</div></div>\n'
           f'  <div class="wrap" style="padding:16px 28px 0"><p style="font-size:14px;color:var(--rock)">Have photos of the Pointe to share? <a href="we-need.html" style="color:var(--madrona);font-weight:600">See what we need &rarr;</a></p></div>\n'
           f'{_sections}')
