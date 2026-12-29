@@ -1,10 +1,10 @@
 {
-  "generated_utc": "2026-12-29T17:25:11Z",
-  "n_verified": 116976,
+  "generated_utc": "2026-12-29T17:42:57Z",
+  "n_verified": 116975,
   "n_pending": 964,
   "variables": {
     "surge_ft": {
-      "n": 7409,
+      "n": 7408,
       "bias": -0.36,
       "mae": 0.44,
       "rmse": 0.55,
@@ -20,7 +20,7 @@
         "7": -0.57,
         "8": -0.58,
         "9": -0.56,
-        "10": -0.49,
+        "10": -0.5,
         "11": -0.42,
         "12": -0.3,
         "13": -0.2,
@@ -41,10 +41,10 @@
     },
     "wind_kt": {
       "n": 4163,
-      "bias": 4.73,
+      "bias": 4.74,
       "mae": 4.81,
       "rmse": 5.64,
-      "suggested_adjustment": -4.73,
+      "suggested_adjustment": -4.74,
       "bias_by_hour_local": {
         "0": 4.48,
         "1": 4.69,
@@ -55,8 +55,8 @@
         "6": 4.83,
         "7": 4.82,
         "8": 4.46,
-        "9": 4.18,
-        "10": 4.24,
+        "9": 4.2,
+        "10": 4.26,
         "11": 4.35,
         "12": 4.58,
         "13": 4.86,
@@ -71,7 +71,7 @@
         "22": 4.92,
         "23": 4.55
       },
-      "diurnal_range": 0.94,
+      "diurnal_range": 0.92,
       "note": "bias = forecast - observed; add suggested_adjustment to de-bias",
       "_diurnal": "bias_by_hour_local is the SAME bias split by local hour. Where diurnal_range approaches or exceeds the overall bias, a flat correction is the wrong instrument and an hour-of-day correction is warranted."
     },
@@ -115,13 +115,13 @@
       "n": 4163,
       "brier": 0.117,
       "base_rate": 0.302,
-      "brier_skill_vs_climo": 0.448,
+      "brier_skill_vs_climo": 0.447,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "n_cond": 4163,
       "brier_cond_climo": 0.218,
       "brier_skill_vs_cond_climo": 0.465,
       "contingency_p50": {
-        "hits": 728,
+        "hits": 727,
         "false_alarms": 165,
         "misses": 531,
         "pod": 0.578,
@@ -261,8 +261,8 @@
     },
     "sky_clear_3h": {
       "n": 4162,
-      "brier": 0.089,
-      "base_rate": 0.14,
+      "brier": 0.09,
+      "base_rate": 0.141,
       "brier_skill_vs_climo": 0.259,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "n_cond": 4162,
@@ -271,23 +271,23 @@
       "contingency_p50": {
         "hits": 178,
         "false_alarms": 101,
-        "misses": 406,
-        "pod": 0.305,
+        "misses": 407,
+        "pod": 0.304,
         "far": 0.362,
-        "csi": 0.26,
-        "freq_bias": 0.478,
+        "csi": 0.259,
+        "freq_bias": 0.477,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       },
       "calibration": {
-        "0.0": 0.133,
-        "1.0": 0.121
+        "0.0": 0.135,
+        "1.0": 0.122
       },
       "_note": "P(sky clear in 3 h). Fitted, not calibrated: an ensemble of three NWP cloud forecasts plus the observed sky three hours earlier, the layered low/mid/high cloud over the cove, wind regime, pressure, season and hour. Truth is the median METAR cloud fraction across KSHN/KOLM/KTCM/KPWT -- regional, which is acceptable because cloud is synoptic-scale where our rain is not. This is NOT the fog-on-the-water question; that is burnoff.py's, and it uses different instruments for good reason.",
       "_health": "REPLACED 2026-09-24. Rows up to that date came from a GOES binary mapped through a rolling calibration and scored -0.83 in the calibrated era; they are pooled here and drag the number down. The cause was never the calibration -- the TRUTH lived in goes_log.jsonl, eight days deep, so the predictor could be hedged but never fitted. Truth now comes from the median METAR cloud fraction across four airfields, which has five years, and the forecast comes from skyclear.json: 33,310 hours, leave-one-year-out Brier 0.0825, AUC 0.953, skill +0.655. Persistence alone -- the observed sky three hours earlier -- is worth +0.549 of that and the old version did not use it. Read the post-2026-09-24 rows; the pooled figure is two different variables added together.",
       "since_refit": {
         "n": 4162,
-        "base_rate": 0.14,
-        "brier": 0.0894,
+        "base_rate": 0.141,
+        "brier": 0.0895,
         "brier_skill_vs_climo": 0.259,
         "_note": "fitted model against a METAR target, from 2026-09-25. The pooled number above still carries the retired GOES-based rows.",
         "n_cond": 4162,
@@ -296,11 +296,11 @@
         "contingency_p50": {
           "hits": 178,
           "false_alarms": 101,
-          "misses": 406,
-          "pod": 0.305,
+          "misses": 407,
+          "pod": 0.304,
           "far": 0.362,
-          "csi": 0.26,
-          "freq_bias": 0.478,
+          "csi": 0.259,
+          "freq_bias": 0.477,
           "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
         }
       }
@@ -471,7 +471,7 @@
     "3h": {
       "tempfix": {
         "n": 3873,
-        "bias": -0.21,
+        "bias": -0.2,
         "mae": 1.24
       },
       "carry": {
@@ -485,7 +485,7 @@
   "windfix_verification": {
     "raw": {
       "n": 4163,
-      "bias": 4.73,
+      "bias": 4.74,
       "mae": 4.81,
       "rmse": 5.64,
       "sd_of_error": 3.06
@@ -497,7 +497,7 @@
       "rmse": 1.62,
       "sd_of_error": 1.58
     },
-    "sharpness_pct": 106.3,
+    "sharpness_pct": 106.2,
     "_note": "paired on identical valid hours. 'corrected' is what the board displays -- hour-of-day de-bias then rescaled to the observed spread -- applied to regional_kt, the same quantity 'raw' logs. sharpness_pct is the corrected forecast's spread against the observed; the point of the rescale was that the hour-corrected wind carried ~158% of it, unbiased on average and still too windy at the top. Near 100 is the target; well under is the shrinkage trap that killed the gradient-boosted attempt.",
     "mae_change_pct": -75.9
   },
@@ -510,7 +510,7 @@
     },
     "corrected": {
       "n": 4023,
-      "bias": -0.26,
+      "bias": -0.25,
       "mae": 1.11,
       "rmse": 1.48
     },
@@ -534,8 +534,8 @@
         "6": 4.83,
         "7": 4.82,
         "8": 4.46,
-        "9": 4.18,
-        "10": 4.24,
+        "9": 4.2,
+        "10": 4.26,
         "11": 4.37,
         "12": 4.58,
         "13": 4.84,
@@ -551,14 +551,14 @@
         "23": 4.55
       },
       "hours_covered": 24,
-      "min_n_per_hour": 163,
-      "diurnal_range": 0.94,
+      "min_n_per_hour": 162,
+      "diurnal_range": 0.92,
       "variance_match": {
         "mean_corrected": 1.834,
         "mean_observed": 1.834,
         "sd_corrected": 3.95,
         "sd_observed": 1.79,
-        "scale": 0.4531,
+        "scale": 0.4533,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
         "_why": "the hour-corrected forecast carries 221% of the observed spread, so it is unbiased on average and still too windy at the top."
       }
@@ -595,7 +595,7 @@
         "23": -0.5
       },
       "hours_covered": 24,
-      "min_n_per_hour": 163,
+      "min_n_per_hour": 162,
       "diurnal_range": 1.26
     },
     "wind_gust_kt": {
@@ -613,8 +613,8 @@
         "6": 7.1,
         "7": 6.81,
         "8": 6.82,
-        "9": 6.77,
-        "10": 7.59,
+        "9": 6.78,
+        "10": 7.64,
         "11": 7.39,
         "12": 7.67,
         "13": 8.66,
@@ -630,12 +630,12 @@
         "23": 6.38
       },
       "hours_covered": 24,
-      "min_n_per_hour": 163,
+      "min_n_per_hour": 162,
       "diurnal_range": 3.08,
       "variance_match": {
-        "mean_corrected": 5.17,
+        "mean_corrected": 5.169,
         "mean_observed": 5.17,
-        "sd_corrected": 8.845,
+        "sd_corrected": 8.844,
         "sd_observed": 3.71,
         "scale": 0.4195,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
@@ -659,7 +659,7 @@
       },
       "grapeview": {
         "n": 3888,
-        "bias": 4.8,
+        "bias": 4.81,
         "mae": 4.85
       }
     },
