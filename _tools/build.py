@@ -431,7 +431,8 @@ DOCS = """  <section class="article"><div class="wrap"><div class="prose">
 
     <h2>Maps</h2>
     <ul class="doclist">
-      <li><a href="../assets/docs/trail-map.pdf" target="_blank" rel="noopener"><span class="doc-ic">PDF</span>Hartstene Pointe Trail Map</a></li>
+      <li><a href="../assets/docs/pointe-map.pdf" target="_blank" rel="noopener"><span class="doc-ic">PDF</span>Map of Hartstene Pointe</a></li>
+      <li><a href="../assets/docs/trail-map.pdf" target="_blank" rel="noopener"><span class="doc-ic">PDF</span>Historic Trail Map</a></li>
     </ul>
 
     <div class="callout"><p>Looking for something not listed here? The <a href="../contact/">HPMA office</a> can help with Articles of Incorporation, additional plat CC&amp;Rs, and other records.</p></div>
@@ -681,6 +682,8 @@ amenity("trails.html","Trails","Trails","assets/img/amenities/trails.jpg",
         <li>The trails are for walking, so please leave bikes and motorized vehicles off them, and keep dogs on leash.</li>
       </ul>
 
+      <figure><a href="../assets/docs/pointe-map.pdf" target="_blank" rel="noopener"><img src="../assets/img/pages/pointe-map.jpg" width="1800" height="1165" alt="Illustrated map of Hartstene Pointe showing streets, walking trails, beaches, the marina, the lagoon and shared amenities"></a><figcaption>Our new map of the Pointe. Select it to open a full-size, printable copy (11&times;17 PDF).</figcaption></figure>
+
       <h2>Featured trails</h2>
       <h3>West Bluff &amp; Nature Trail</h3>
       <p>More ups and downs than the east side, a walking stick may help on the steeper hills. On clear days there are views of the Olympic Mountains. Known as the Nature Trail, signs along the way describe the trees and vegetation common at the Pointe, a project of resident and biologist Jim Cary.</p>
@@ -696,7 +699,8 @@ amenity("trails.html","Trails","Trails","assets/img/amenities/trails.jpg",
     <aside class="aside">
       <h4>Trail maps &amp; guides</h4>
       <ul>
-        <li><a href="../assets/docs/trail-map.pdf" target="_blank" rel="noopener">Hartstene Pointe Trail Map<span class="doc-tag">PDF</span></a></li>
+        <li><a href="../assets/docs/pointe-map.pdf" target="_blank" rel="noopener">Map of Hartstene Pointe<span class="doc-tag">PDF</span></a></li>
+        <li><a href="../assets/docs/trail-map.pdf" target="_blank" rel="noopener">Historic Trail Map<span class="doc-tag">PDF</span></a></li>
       </ul>
       <h4 style="margin-top:20px">The trail network</h4>
       <ul>
