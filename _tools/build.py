@@ -986,6 +986,7 @@ with open(os.path.join(os.path.dirname(__file__), "gallery-albums.json"), encodi
 # short blurb per album, keyed by id
 ALBUM_BLURB = {
     100: "A selection of favorite scenes from around the community, the water, the marina, and life at the Pointe.",
+    15: "The Pointe, its shoreline and the marina, seen from above.",
     13: "A December king tide that pushed the Sound right up to the picnic tables and pathways.",
     2:  "Fir and madrona, eagles and deer, tide pools and wildflowers: the natural life of the peninsula.",
     9:  "Neighbors, gatherings, and everyday life around the Pointe.",
