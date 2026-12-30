@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-30T15:01:40Z",
+  "generated_utc": "2026-12-30T15:18:44Z",
   "n_verified": 117163,
   "n_pending": 974,
   "variables": {
@@ -54,7 +54,7 @@
         "5": 4.74,
         "6": 4.85,
         "7": 4.85,
-        "8": 4.46,
+        "8": 4.47,
         "9": 4.21,
         "10": 4.3,
         "11": 4.39,
@@ -88,9 +88,9 @@
         "3": -0.35,
         "4": -0.32,
         "5": -0.3,
-        "6": -0.32,
+        "6": -0.33,
         "7": -0.33,
-        "8": -0.23,
+        "8": -0.24,
         "9": -0.0,
         "10": -0.12,
         "11": -0.07,
@@ -280,7 +280,7 @@
       },
       "calibration": {
         "0.0": 0.145,
-        "1.0": 0.12
+        "1.0": 0.111
       },
       "_note": "P(sky clear in 3 h). Fitted, not calibrated: an ensemble of three NWP cloud forecasts plus the observed sky three hours earlier, the layered low/mid/high cloud over the cove, wind regime, pressure, season and hour. Truth is the median METAR cloud fraction across KSHN/KOLM/KTCM/KPWT -- regional, which is acceptable because cloud is synoptic-scale where our rain is not. This is NOT the fog-on-the-water question; that is burnoff.py's, and it uses different instruments for good reason.",
       "_health": "REPLACED 2026-09-24. Rows up to that date came from a GOES binary mapped through a rolling calibration and scored -0.83 in the calibrated era; they are pooled here and drag the number down. The cause was never the calibration -- the TRUTH lived in goes_log.jsonl, eight days deep, so the predictor could be hedged but never fitted. Truth now comes from the median METAR cloud fraction across four airfields, which has five years, and the forecast comes from skyclear.json: 33,310 hours, leave-one-year-out Brier 0.0825, AUC 0.953, skill +0.655. Persistence alone -- the observed sky three hours earlier -- is worth +0.549 of that and the old version did not use it. Read the post-2026-09-24 rows; the pooled figure is two different variables added together.",
@@ -309,7 +309,7 @@
       "n": 4171,
       "brier": 0.07,
       "base_rate": 0.066,
-      "brier_skill_vs_climo": -0.133,
+      "brier_skill_vs_climo": -0.134,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "contingency_p50": {
         "hits": 89,
@@ -471,7 +471,7 @@
     "3h": {
       "tempfix": {
         "n": 3883,
-        "bias": -0.19,
+        "bias": -0.18,
         "mae": 1.25
       },
       "carry": {
@@ -497,7 +497,7 @@
       "rmse": 1.64,
       "sd_of_error": 1.59
     },
-    "sharpness_pct": 105.7,
+    "sharpness_pct": 105.6,
     "_note": "paired on identical valid hours. 'corrected' is what the board displays -- hour-of-day de-bias then rescaled to the observed spread -- applied to regional_kt, the same quantity 'raw' logs. sharpness_pct is the corrected forecast's spread against the observed; the point of the rescale was that the hour-corrected wind carried ~158% of it, unbiased on average and still too windy at the top. Near 100 is the target; well under is the shrinkage trap that killed the gradient-boosted attempt.",
     "mae_change_pct": -75.9
   },
@@ -533,7 +533,7 @@
         "5": 4.74,
         "6": 4.85,
         "7": 4.85,
-        "8": 4.46,
+        "8": 4.47,
         "9": 4.21,
         "10": 4.3,
         "11": 4.41,
@@ -575,9 +575,9 @@
         "3": -0.35,
         "4": -0.32,
         "5": -0.3,
-        "6": -0.32,
+        "6": -0.33,
         "7": -0.33,
-        "8": -0.23,
+        "8": -0.24,
         "9": -0.0,
         "10": -0.12,
         "11": -0.08,
@@ -610,9 +610,9 @@
         "3": 6.81,
         "4": 6.25,
         "5": 6.62,
-        "6": 7.16,
+        "6": 7.14,
         "7": 6.9,
-        "8": 6.82,
+        "8": 6.85,
         "9": 6.77,
         "10": 7.69,
         "11": 7.47,
@@ -637,7 +637,7 @@
         "mean_observed": 5.189,
         "sd_corrected": 8.814,
         "sd_observed": 3.712,
-        "scale": 0.4211,
+        "scale": 0.4212,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
         "_why": "the hour-corrected forecast carries 237% of the observed spread, so it is unbiased on average and still too windy at the top."
       }
