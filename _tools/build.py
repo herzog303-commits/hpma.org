@@ -237,8 +237,9 @@ page("about/our-place.html", "Our Place", "Our Place",
     <p>There is a 6,000-square-foot Clubhouse with a library, a swimming pool and spa, three tennis courts, a basketball court, a playground, a pickleball court, 5.5 miles of walking trails, a 110-slip marina, a boat launch, picnic areas and 3.5 miles of beach. The community remains heavily wooded with Douglas fir, hemlock, cedar, madrona and maple, and is home to deer, raccoons and many birds, with bald eagles sighted along the water's edge.</p>
 
     <h2>Where are we?</h2>
-    <p>Hartstene Pointe is on the northern tip of Harstine Island in Mason County, Washington, reached by the Harstine Island bridge off Highway 3, about 18 miles from Shelton, the county seat. Detailed community maps are available on the <a href="../governance/documents.html">Governing Documents</a> page and at the HPMA office.</p>
+    <p>Hartstene Pointe is on the northern tip of Harstine Island in Mason County, Washington, reached by the Harstine Island bridge off Highway 3, about 18 miles from Shelton, the county seat. The map of the Pointe below shows our streets, trails, beaches and shared amenities.</p>
     <figure><img src="../assets/img/pages/washington-map.png" alt="Map of Washington showing Harstine Island in South Puget Sound"><figcaption>Harstine Island sits in South Puget Sound, in Mason County, Washington.</figcaption></figure>
+    <figure><a href="../assets/docs/pointe-map.pdf" target="_blank" rel="noopener"><img src="../assets/img/pages/pointe-map.jpg" width="1800" height="1165" loading="lazy" alt="Illustrated map of Hartstene Pointe showing streets, walking trails, beaches, the marina, the lagoon and shared amenities"></a><figcaption>A map of the Pointe. Select it to open a full-size, printable copy (11&times;17 PDF).</figcaption></figure>
 
     <h2>On the water</h2>
     <p>The region's clear, deep waters offer world-class shrimp and salmon fishing, scuba diving, and miles of pristine shoreline for boaters, kayakers and beachcombers. Bald eagles, seals and shorebirds are part of daily life along the water's edge.</p>
@@ -493,7 +494,7 @@ amenity("clubhouse.html","Clubhouse","Clubhouse","assets/img/amenities/clubhouse
       <p style="font-size:14px;color:var(--rock)">Children 12 and under must be supervised by an adult.</p>
       <h2>The Library</h2>
       <p>The Library is full of great reads, ranging from children's books and non-fiction to magazines and classic novels. All books are donated and may be checked out by the Pointe community and invited guests on an honor system. There are also games, puzzles and DVD and VCR movies. A team of volunteers maintains the Library for the benefit of the community.</p>
-      <figure><img src="../assets/img/pages/library.jpg" alt="The library inside the Hartstene Pointe Clubhouse"><figcaption>The community library, maintained by resident volunteers.</figcaption></figure>
+      <figure><img src="../assets/img/pages/library.jpg" alt="The library inside the Hartstene Pointe Clubhouse"><figcaption>The community library, maintained by community volunteers.</figcaption></figure>
     </div>
     <aside class="aside">
       <h4>Clubhouse hours</h4>
@@ -633,7 +634,7 @@ amenity("outdoor-recreation.html","Outdoor Recreation","Outdoor Recreation","ass
       <li><strong>Horseshoes</strong>, North Beach</li>
       <li><strong>Hiking</strong>, about 5.5 miles of community <a href="trails.html">trails</a>, plus 3.5 miles of private beach</li>
     </ul>
-    <p style="font-size:14px;color:var(--rock)">Equipment for the tennis, pickleball and basketball courts can be checked out at the pool.</p>
+    <p style="font-size:14px;color:var(--rock)">Equipment for the tennis, pickleball and basketball courts can be checked out at the pool. The courts are open from 8am to dusk.</p>
 
     <h3>Play structure</h3>
     <p>A play structure for small children is located behind the Clubhouse gazebo, next to the pool. Children must be supervised by an adult.</p>
@@ -673,7 +674,7 @@ amenity("trails.html","Trails","Trails","assets/img/amenities/trails.jpg",
  "About 5.5 miles of marked trails through the major ravines and along the east and west banks.",
  """  <section class="article"><div class="wrap"><div class="split">
     <div class="prose">
-      <p>Enjoy our trails, through the major ravines and along the east and west banks. Trail maps are available at the office, and the trails are clearly marked with signage. The hours posted on the trail signs are dawn to dusk.</p>
+      <p>Enjoy our trails, through the major ravines and along the east and west banks. Trail maps are available at the office, and the trails are clearly marked with signage. The hours posted on the trail signs are dawn to dusk. For your safety, please don&rsquo;t walk the trails before daylight or after dusk.</p>
       <h3>Before you set out</h3>
       <ul>
         <li>The bluffs are actively eroding in places. Where you see a guard rail, it marks a spot to keep well back from, so please stay on the trail.</li>
@@ -795,6 +796,9 @@ page("visiting/index.html", "Visiting the Pointe", "Visiting the Pointe",
       <li>Keep dogs on a leash and pick up after them; waste bags go in the trash bins or dumpsters.</li>
       <li>Please don't feed the wildlife. It does them more harm than good, and they forage beautifully on their own. Our <a href="../amenities/wildlife.html">Wildlife &amp; Habitat</a> page introduces the animals you might meet.</li>
     </ul>
+
+    <h2>Finding your way</h2>
+    <figure><a href="../assets/docs/pointe-map.pdf" target="_blank" rel="noopener"><img src="../assets/img/pages/pointe-map.jpg" width="1800" height="1165" loading="lazy" alt="Illustrated map of Hartstene Pointe showing streets, walking trails, beaches, the marina, the lagoon and shared amenities"></a><figcaption>A map of the Pointe. Select it to open a full-size, printable copy (11&times;17 PDF).</figcaption></figure>
 
     <div class="callout"><h4>Questions?</h4><p>The owner you're visiting is your first point of contact for anything about the community and its amenities. If they can't help, the <a href="../contact/">HPMA office</a> is glad to.</p></div>
 
@@ -948,7 +952,7 @@ page("contact/index.html", "Contact", "Contact",
      [home_link(), "Contact"],
      herobg="assets/img/heroes/orca-daytime.jpg",
      herocredit="Krista Gregg",
-     lede="The HPMA office is here to help owners, residents and guests.",
+     lede="The HPMA office is here to help the Pointe community and guests.",
      body="""  <section class="article"><div class="wrap">
     <div class="contact-grid">
       <div class="contact-card">
@@ -1037,64 +1041,7 @@ page("photos/index.html", "Photos", "Photo Gallery",
      herobg="assets/img/heroes/rainier-pink-sunset.jpg",
      lede=f"Scenes from around the Pointe, contributed by the Pointe community over the years: {_total} photographs across {len(ALBUMS)} albums. Click any photo to view it larger.",
      body=f'  <div class="album-jump"><div class="wrap"><span>Albums:</span> {_jump}</div></div>\n'
-          f'  <div class="wrap" style="padding:16px 28px 0"><p style="font-size:14px;color:var(--rock)">Have photos of the Pointe to share? <a href="we-need.html" style="color:var(--madrona);font-weight:600">See what we need &rarr;</a></p></div>\n'
           f'{_sections}')
-
-# ============ PHOTOS WE NEED (resident call for photos) ============
-# Standalone page shared with residents. As pictures come in, delete the
-# matching <li> items below and rebuild; remove the whole page when done.
-page("photos/we-need.html", "Photos We Need", "Photos We Need",
-     [home_link(), '<a href="index.html">Photos</a>', "Photos We Need"],
-     herobg="assets/img/heroes/orange-sunset-water.jpg",
-     desc="The photographs most needed for the Hartstene Pointe website, and how residents can contribute their own.",
-     lede="Thanks to residents, the Pointe's photo library is getting stronger. Here is what has come in, what would still help, and how to send yours.",
-     body="""  <section class="article"><div class="wrap"><div class="split">
-    <div class="prose">
-      <p>Our website tells the Pointe's story well, and residents are quickly making its photos better too. Below is what has already come in, with our thanks, and what would still help most.</p>
-
-      <div class="callout"><h4>Recently received &mdash; with our thanks</h4><p>Residents have already filled several of the biggest gaps. Warm thanks to <strong>Kim DeCew</strong> and <strong>Liz Wolk</strong>, whose photographs are now on the site:</p>
-      <ul>
-        <li>&#10003; <strong>A daytime aerial of the whole Pointe</strong> &mdash; Kim DeCew</li>
-        <li>&#10003; <strong>The marina in daylight</strong> &mdash; Kim DeCew</li>
-        <li>&#10003; <strong>Bright, blue-sky landscapes</strong> &mdash; Liz Wolk &amp; Kim DeCew</li>
-        <li>&#10003; <strong>Trails through the forest</strong> &mdash; Kim DeCew</li>
-      </ul></div>
-
-      <h2>Still looking for</h2>
-      <ul>
-        <li><strong>Our different beaches, in daylight.</strong> North Beach, South Beach and Cuttysark, the Spit, West Beach and Indian Cove, and the lagoon. Each is distinct, and we would love one of each.</li>
-        <li><strong>Clubhouse interior</strong>, the multipurpose room and the library in use, in good light.</li>
-        <li><strong>The courts</strong>, a clean ground-level view of tennis, pickleball and basketball.</li>
-        <li><strong>Fitness center</strong>, a current, well-lit photo of the room.</li>
-        <li><strong>Picnic shelters</strong>, the North Beach gazebo or a shelter in use on a summer day.</li>
-        <li><strong>Pea Patch</strong>, the community garden in full growing season.</li>
-        <li><strong>Community life</strong>, potlucks, a North Beach concert, a work party, book club.</li>
-        <li><strong>Wildlife</strong>, nice to have; we have a decent set already.</li>
-      </ul>
-
-      <h2>How to shoot them</h2>
-      <ul>
-        <li><strong>Hold the phone sideways.</strong> Horizontal photos fit the page, at as high a resolution as your camera allows.</li>
-        <li><strong>Send the full picture.</strong> Please don't crop before sending, we frame it to fit.</li>
-        <li><strong>Good daylight.</strong> Bright or lightly overcast is ideal; avoid strong backlight and silhouettes for anything meant as a page banner.</li>
-        <li><strong>Leave room up top.</strong> A little open sky near the top of the frame gives page titles somewhere to sit.</li>
-      </ul>
-
-      <div class="callout"><h4>Please send only photos that are yours to give</h4><p>Send photos you took yourself, or that you clearly have the right to share. We can't publish images that belong to someone else, so please, nothing pulled from the internet, real-estate listings, or another photographer's collection. And if a photo shows people who can be recognized, let us know it is alright to publish them.</p></div>
-    </div>
-    <aside class="aside">
-      <h4>Send us your photos</h4>
-      <p>Email your pictures to <a href="mailto:hpmatech@gmail.com">hpmatech@gmail.com</a>, with your name for the credit and a note of where and roughly when each one was taken.</p>
-      <h4 style="margin-top:20px">Quick checklist</h4>
-      <div class="info-row"><b>Orientation</b><span>Horizontal</span></div>
-      <div class="info-row"><b>Size</b><span>Highest available, uncropped</span></div>
-      <div class="info-row"><b>Light</b><span>Bright daylight</span></div>
-      <div class="info-row"><b>Yours to give</b><span>You took it, or may share it</span></div>
-      <div class="info-row"><b>Credit</b><span>Your name</span></div>
-      <h4 style="margin-top:20px">With thanks to</h4>
-      <p style="font-size:13px;color:var(--rock)">Kim DeCew and Liz Wolk, whose photographs are now on the site.</p>
-    </aside>
-  </div></div></section>""")
 
 # ------------------------------------------------------------------ SITEMAP
 _sm = ['<?xml version="1.0" encoding="UTF-8"?>',
