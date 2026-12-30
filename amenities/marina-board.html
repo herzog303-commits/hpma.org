@@ -181,10 +181,14 @@ const CONFIG = {
     { name: "launch ramp sill", ft: 3.0, kind: "low", tag: "ramp dry" }                       // water level at which the ramp end is exposed
   ],
 
-  /* Surge transfer from Tacoma: the basin-wide residual taken 1:1, no lag. ASSUMED, never checked at
-     McMicken or the cove. Surge is folded into the shown heights and the strip names its source
-     (surgeNote); at/above SURGE_MAJOR_FT an unusual high/low gets a "†", keyed in the same strip. */
-  SURGE_GAIN: 1.0, SURGE_LAG_MIN: 0, SURGE_MAJOR_FT: 1.5,
+  /* Surge transfer from Tacoma: 0.85 of the residual, no lag (2026-12-30, #57). The only South Sound
+     surge record, a USGS logger in Budd Inlet (2018-19), saw 0.75-0.87 of Tacoma's surge at the same
+     time; Seattle -> Tacoma is 0.98. Not yet checked at the cove -- the marked piling will. Lag: our
+     tide runs 38-49 min behind Tacoma, but surge moves too slowly for that to matter (<0.2 ft, 99%).
+     Surge is folded into the shown heights and the strip names its source (surgeNote); at/above
+     SURGE_MAJOR_FT (at the cove, after the gain) an unusual high/low gets a "†", keyed in the same strip.
+     surge_alert.py's email uses the same gain. */
+  SURGE_GAIN: 0.85, SURGE_LAG_MIN: 0, SURGE_MAJOR_FT: 1.5,
   SURGE_FORECAST_URL: "surge_forecast.json",   // surge_forecast.py: calibrated pressure/wind model, anchored to the live gauge
   NOWCAST_URL: "nowcast.json",
   SCORECARD_URL: "scorecard.json",   // carries bias_by_hour_local, the fallback temperature de-bias and the live wind one
@@ -865,9 +869,9 @@ function renderTidesSimple({ extremes, surge, live, met, cur, alerts, annual, no
 // source, including when there was none. The surge is Tacoma's, carried 1:1 to
 // McMicken unchecked, so it says Tacoma. Top-level for smoke_board.py.
 function surgeNote(surge) {
-  const l = (surge && surge.label) || "";
-  if (l === "forecast feed") return "NOAA tide + Tacoma surge forecast";
-  if (l.startsWith("carried forward")) return "NOAA tide + Tacoma surge (last reading)";
+  const l = (surge && surge.label) || "", share = CONFIG.SURGE_GAIN === 1 ? "" : `${Math.round(CONFIG.SURGE_GAIN * 100)}% of `;
+  if (l === "forecast feed") return `NOAA tide + ${share}Tacoma surge forecast`;
+  if (l.startsWith("carried forward")) return `NOAA tide + ${share}Tacoma surge (last reading)`;
   if (l.startsWith("manual")) return `NOAA tide + ${esc(l)} surge`;
   return "NOAA tide only (no surge data)";
 }
