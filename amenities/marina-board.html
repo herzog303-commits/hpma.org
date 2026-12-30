@@ -154,6 +154,12 @@ const CONFIG = {
   DP_STATION: "9446583",              // McMicken Island, Case Inlet — NOAA subordinate prediction station
   REF_STATIONS: ["9446484", "9447130"], // Tacoma gauge for live residual, Seattle as fallback
   MET_STATION: "9446484",              // barometer + wind (Tacoma PORTS)
+  // The curve BETWEEN highs and lows. NOAA makes McMicken's highs and lows by shifting and scaling
+  // Seattle's, and publishes nothing in between. The board follows Seattle's own 6-min prediction
+  // between the matching Seattle extremes, stretched onto McMicken's times and heights. On held-out
+  // years at Yoman Point this cut the in-between error from 0.44 ft (half-cosine) to 0.26 ft (T30, #57).
+  // Blank, or a failed fetch, falls back to the half-cosine.
+  SHAPE_STATION: "9447130",
   NWS_ZONE: "PZZ135",                  // NWS marine zone: Puget Sound and Hood Canal (covers south Sound); check on weather.gov
   LAT: 47.295925, LON: -122.861351,    // Indian Cove Marina, top of gangway (surveyed). Pickering Passage side of
                                        // Harstine, ~3500 ft SW of Dougall Point. Drives sun times AND the weather
@@ -224,9 +230,37 @@ function tideAt(extremes, t) {
   if (t <= extremes[0].t) return extremes[0].h;
   for (let i = 0; i < extremes.length - 1; i++) {
     const a = extremes[i], b = extremes[i + 1];
-    if (t >= a.t && t <= b.t) return a.h + (b.h - a.h) * (1 - Math.cos(Math.PI * (t - a.t) / (b.t - a.t))) / 2;
+    if (t >= a.t && t <= b.t) {
+      const v = shapeAt(extremes.shape, a, b, t);
+      return v != null ? v : a.h + (b.h - a.h) * (1 - Math.cos(Math.PI * (t - a.t) / (b.t - a.t))) / 2;
+    }
   }
   return extremes[extremes.length - 1].h;
+}
+// The reference curve between a's and b's matching reference extremes, stretched in time onto
+// [a.t, b.t] and scaled onto [a.h, b.h]; null (-> half-cosine) when this interval has no clean pair.
+function shapeAt(shape, a, b, t) {
+  if (!shape || a.ref == null || b.ref !== a.ref + 1) return null;
+  const ra = shape.ext[a.ref], rb = shape.ext[b.ref];
+  if (Math.abs(rb.h - ra.h) < 0.1) return null;
+  const tr = ra.t + (rb.t - ra.t) * (t - a.t) / (b.t - a.t), c = shape.curve;
+  if (!c.length || tr < c[0].t || tr > c[c.length - 1].t) return null;
+  let lo = 0, hi = c.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (c[m].t <= tr) lo = m; else hi = m; }
+  const f = c[hi].t > c[lo].t ? (tr - c[lo].t) / (c[hi].t - c[lo].t) : 0, v = c[lo].v + f * (c[hi].v - c[lo].v);
+  return a.h + (v - ra.h) / (rb.h - ra.h) * (b.h - a.h);
+}
+// Pair each extreme with the reference extreme of the same type 0-2 h before it (McMicken runs
+// ~40-55 min after Seattle), and hang the reference on the array so every tideAt caller gets it.
+function attachShape(extremes, shape) {
+  if (!shape || !shape.ext.length) return extremes;
+  for (const e of extremes) {
+    let best = null;
+    shape.ext.forEach((r, j) => { const d = e.t - r.t; if (r.type === e.type && d >= 0 && d <= 2 * 3600000 && (best == null || d < e.t - shape.ext[best].t)) best = j; });
+    e.ref = best;
+  }
+  extremes.shape = shape;
+  return extremes;
 }
 function makeSurgeFn({ manual, forecast, live, cfg }) {
   if (manual != null && !isNaN(manual)) return { fn: () => manual * cfg.SURGE_GAIN, label: `manual ${manual >= 0 ? "+" : ""}${manual.toFixed(1)} ft` };
@@ -255,8 +289,24 @@ async function noaa(params) {
 }
 const parseGmt = s => +new Date(s.replace(" ", "T") + "Z");
 async function fetchExtremes(station, fromMs, hours) {
+  const shape = fetchShape(CONFIG.SHAPE_STATION, fromMs, hours);   // in parallel, never throws
   const j = await noaa({ product: "predictions", station, interval: "hilo", begin_date: noaaDate(fromMs), range: hours });
-  return j.predictions.map(p => ({ t: parseGmt(p.t), h: +p.v, type: p.type }));
+  const ext = j.predictions.map(p => ({ t: parseGmt(p.t), h: +p.v, type: p.type }));
+  return attachShape(ext, await shape);
+}
+// The reference station's highs/lows and 6-min curve, starting 3 h earlier (it leads us). Never throws,
+// and gives up after 8 s, so a slow reference can only cost the shape, never the tide view.
+async function fetchShape(station, fromMs, hours) {
+  if (!station) return null;
+  return Promise.race([fetchShapeRaw(station, fromMs, hours), new Promise(r => setTimeout(() => r(null), 8000))]);
+}
+async function fetchShapeRaw(station, fromMs, hours) {
+  try {
+    const q = { product: "predictions", station, begin_date: noaaDate(fromMs - 3 * 3600000), range: hours + 3 };
+    const [hl, six] = await Promise.all([noaa({ ...q, interval: "hilo" }), noaa({ ...q, interval: "6" })]);
+    return { ext: hl.predictions.map(p => ({ t: parseGmt(p.t), h: +p.v, type: p.type })),
+             curve: six.predictions.map(p => ({ t: parseGmt(p.t), v: +p.v })) };
+  } catch (e) { console.warn("shape", e); return null; }
 }
 // Whole calendar year of predicted highs/lows → axis limits and the "unusual" thresholds.
 async function fetchAnnual(station, nowMs) {
@@ -705,7 +755,13 @@ const refHigh = () => CONFIG.REFS.find(r => r.kind === "high"), refLow = () => C
 function demoData(nowMs) {
   const base = nowMs - (nowMs % 3600000) - 20 * 3600000;
   const seq = [[0, 2.1, "L"], [6.3, 12.8, "H"], [12.4, 5.9, "L"], [18.3, 14.6, "H"], [25.0, 1.4, "L"], [31.2, 13.1, "H"], [37.3, -1.8, "L"], [43.1, 15.1, "H"], [49.7, 0.6, "L"], [56.0, 13.6, "H"], [62.2, 6.8, "L"]];
-  return { extremes: seq.map(([h, v, type]) => ({ t: base + h * 3600000, h: v, type })),
+  // A lopsided demo reference (leads by 45 min, 0.8x the range, rise and fall skewed) so ?demo runs the shape path too.
+  const rext = seq.map(([h, v, type]) => ({ t: base + (h - 0.75) * 3600000, h: 2 + (v - 2) / 1.25, type })), rcurve = [];
+  for (let t = rext[0].t; t <= rext[rext.length - 1].t; t += 360000) {
+    const i = rext.findIndex((r, k) => k < rext.length - 1 && t >= r.t && t <= rext[k + 1].t), a = rext[i], b = rext[i + 1], f = (t - a.t) / (b.t - a.t);
+    const g = f + 0.1 * Math.sin(2 * Math.PI * f) / (2 * Math.PI); rcurve.push({ t, v: a.h + (b.h - a.h) * (1 - Math.cos(Math.PI * g)) / 2 });
+  }
+  return { extremes: attachShape(seq.map(([h, v, type]) => ({ t: base + h * 3600000, h: v, type })), { ext: rext, curve: rcurve }),
     live: { station: "Tacoma", t: nowMs - 8 * 60000, value: 1.0, mean3h: 0.9 },
     met: { hPa: 993, trend3h: -4, wind: { kt: 22, gust: 31, dir: "SSW" }, waterF: 48 },
     alerts: [{ event: "Coastal Flood Advisory", ends: new Date(nowMs + 4 * 3600000).toISOString() }],
