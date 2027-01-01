@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2027-01-01T02:05:26Z",
-  "n_verified": 117756,
-  "n_pending": 966,
+  "generated_utc": "2027-01-01T02:22:05Z",
+  "n_verified": 117778,
+  "n_pending": 951,
   "variables": {
     "surge_ft": {
       "n": 7423,
-      "bias": -0.37,
+      "bias": -0.38,
       "mae": 0.46,
       "rmse": 0.57,
-      "suggested_adjustment": 0.37,
+      "suggested_adjustment": 0.38,
       "bias_by_hour_local": {
         "0": -0.44,
         "1": -0.51,
@@ -28,7 +28,7 @@
         "15": -0.11,
         "16": -0.15,
         "17": -0.14,
-        "18": -0.18,
+        "18": -0.19,
         "19": -0.23,
         "20": -0.27,
         "21": -0.29,
@@ -64,14 +64,14 @@
         "15": 4.7,
         "16": 5.0,
         "17": 5.1,
-        "18": 5.3,
+        "18": 5.31,
         "19": 5.14,
         "20": 5.12,
         "21": 4.96,
         "22": 5.08,
         "23": 4.69
       },
-      "diurnal_range": 1.05,
+      "diurnal_range": 1.06,
       "note": "bias = forecast - observed; add suggested_adjustment to de-bias",
       "_diurnal": "bias_by_hour_local is the SAME bias split by local hour. Where diurnal_range approaches or exceeds the overall bias, a flat correction is the wrong instrument and an hour-of-day correction is warranted."
     },
@@ -115,15 +115,15 @@
       "n": 4200,
       "brier": 0.123,
       "base_rate": 0.314,
-      "brier_skill_vs_climo": 0.431,
+      "brier_skill_vs_climo": 0.43,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "n_cond": 4200,
-      "brier_cond_climo": 0.224,
+      "brier_cond_climo": 0.225,
       "brier_skill_vs_cond_climo": 0.454,
       "contingency_p50": {
         "hits": 741,
         "false_alarms": 169,
-        "misses": 577,
+        "misses": 578,
         "pod": 0.562,
         "far": 0.186,
         "csi": 0.498,
@@ -185,11 +185,11 @@
       }
     },
     "cloud_pct": {
-      "n": 1432,
-      "bias": 9.09,
-      "mae": 22.92,
-      "rmse": 38.91,
-      "suggested_adjustment": -9.09,
+      "n": 1433,
+      "bias": 9.04,
+      "mae": 22.95,
+      "rmse": 38.94,
+      "suggested_adjustment": -9.04,
       "bias_by_hour_local": {
         "0": 12.43,
         "1": 7.78,
@@ -209,7 +209,7 @@
         "15": 19.86,
         "16": 20.08,
         "17": 20.07,
-        "18": 17.33,
+        "18": 15.79,
         "19": 10.25,
         "20": 11.89,
         "21": 10.21,
@@ -223,10 +223,10 @@
       "_blind_spot": "Airfield ceilometers see nothing above 12,000 ft, so a high overcast verifies here as CLR and a correct cloudy forecast books as a large miss. Read beside cloud_pct_sat."
     },
     "cloud_pct_sat": {
-      "n": 1436,
+      "n": 1437,
       "bias": -4.59,
       "mae": 11.78,
-      "rmse": 27.67,
+      "rmse": 27.66,
       "suggested_adjustment": 4.59,
       "bias_by_hour_local": {
         "0": -11.65,
@@ -247,7 +247,7 @@
         "15": 0.36,
         "16": 4.31,
         "17": -2.55,
-        "18": 1.58,
+        "18": 1.5,
         "19": -3.12,
         "20": -6.75,
         "21": -5.5,
@@ -260,12 +260,12 @@
       "_note": "The SAME Open-Meteo cloud_cover forecast as cloud_pct, verified against the GOES-18 cloud mask over the cove (nearest scan within 45 min), which sees cloud at every height. Where cloud_pct is much worse than this, the difference is high cloud the airfields cannot see. The mask misses thin fog, so neither truth is complete on its own."
     },
     "sky_clear_3h": {
-      "n": 4195,
+      "n": 4196,
       "brier": 0.086,
       "base_rate": 0.134,
       "brier_skill_vs_climo": 0.259,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
-      "n_cond": 4195,
+      "n_cond": 4196,
       "brier_cond_climo": 0.116,
       "brier_skill_vs_cond_climo": 0.254,
       "contingency_p50": {
@@ -285,12 +285,12 @@
       "_note": "P(sky clear in 3 h). Fitted, not calibrated: an ensemble of three NWP cloud forecasts plus the observed sky three hours earlier, the layered low/mid/high cloud over the cove, wind regime, pressure, season and hour. Truth is the median METAR cloud fraction across KSHN/KOLM/KTCM/KPWT -- regional, which is acceptable because cloud is synoptic-scale where our rain is not. This is NOT the fog-on-the-water question; that is burnoff.py's, and it uses different instruments for good reason.",
       "_health": "REPLACED 2026-09-24. Rows up to that date came from a GOES binary mapped through a rolling calibration and scored -0.83 in the calibrated era; they are pooled here and drag the number down. The cause was never the calibration -- the TRUTH lived in goes_log.jsonl, eight days deep, so the predictor could be hedged but never fitted. Truth now comes from the median METAR cloud fraction across four airfields, which has five years, and the forecast comes from skyclear.json: 33,310 hours, leave-one-year-out Brier 0.0825, AUC 0.953, skill +0.655. Persistence alone -- the observed sky three hours earlier -- is worth +0.549 of that and the old version did not use it. Read the post-2026-09-24 rows; the pooled figure is two different variables added together.",
       "since_refit": {
-        "n": 4195,
+        "n": 4196,
         "base_rate": 0.134,
         "brier": 0.0862,
         "brier_skill_vs_climo": 0.259,
         "_note": "fitted model against a METAR target, from 2026-09-25. The pooled number above still carries the retired GOES-based rows.",
-        "n_cond": 4195,
+        "n_cond": 4196,
         "brier_cond_climo": 0.116,
         "brier_skill_vs_cond_climo": 0.254,
         "contingency_p50": {
@@ -306,7 +306,7 @@
       }
     },
     "sky_clear_3h_sat": {
-      "n": 4195,
+      "n": 4196,
       "brier": 0.065,
       "base_rate": 0.062,
       "brier_skill_vs_climo": -0.117,
@@ -458,24 +458,24 @@
     },
     "2h": {
       "tempfix": {
-        "n": 3910,
+        "n": 3911,
         "bias": -0.23,
         "mae": 1.21
       },
       "carry": {
-        "n": 3910,
+        "n": 3911,
         "bias": -0.08,
         "mae": 0.93
       }
     },
     "3h": {
       "tempfix": {
-        "n": 3907,
+        "n": 3908,
         "bias": -0.22,
         "mae": 1.25
       },
       "carry": {
-        "n": 3907,
+        "n": 3908,
         "bias": -0.11,
         "mae": 1.09
       }
@@ -543,7 +543,7 @@
         "15": 4.71,
         "16": 4.97,
         "17": 5.1,
-        "18": 5.3,
+        "18": 5.31,
         "19": 5.14,
         "20": 5.12,
         "21": 4.95,
@@ -552,10 +552,10 @@
       },
       "hours_covered": 24,
       "min_n_per_hour": 165,
-      "diurnal_range": 1.05,
+      "diurnal_range": 1.06,
       "variance_match": {
         "mean_corrected": 1.878,
-        "mean_observed": 1.878,
+        "mean_observed": 1.879,
         "sd_corrected": 3.944,
         "sd_observed": 1.8,
         "scale": 0.4564,
@@ -621,8 +621,8 @@
         "14": 9.41,
         "15": 8.59,
         "16": 8.15,
-        "17": 7.98,
-        "18": 8.03,
+        "17": 7.95,
+        "18": 8.06,
         "19": 7.76,
         "20": 7.81,
         "21": 7.5,
@@ -633,9 +633,9 @@
       "min_n_per_hour": 165,
       "diurnal_range": 3.02,
       "variance_match": {
-        "mean_corrected": 5.279,
-        "mean_observed": 5.279,
-        "sd_corrected": 8.844,
+        "mean_corrected": 5.281,
+        "mean_observed": 5.28,
+        "sd_corrected": 8.843,
         "sd_observed": 3.733,
         "scale": 0.4221,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
@@ -660,7 +660,7 @@
       "grapeview": {
         "n": 3923,
         "bias": 4.91,
-        "mae": 4.95
+        "mae": 4.96
       }
     },
     "temp_f": {
@@ -687,37 +687,37 @@
     "switched_utc": "2026-10-05T08:00:00Z",
     "n_paired": 4200,
     "cove": {
-      "brier": 0.1225,
+      "brier": 0.1227,
       "base_rate": 0.314
     },
     "regional": {
       "brier": 0.1202,
       "base_rate": 0.297
     },
-    "disagree": 502
+    "disagree": 503
   },
   "bakeoff": {
     "_note": "same variable, lead, and obs across sources; lowest rmse wins. _vs_default: on hours the default (Open-Meteo best_match = HRRR here) was scored too, how often each source beat it, tied (within 0.05), and was the best of all sources",
     "temp_f_+1h": {
       "hrrr": {
-        "n": 119,
-        "bias": -0.51,
+        "n": 120,
+        "bias": -0.52,
         "rmse": 1.57
       },
       "ecmwf": {
-        "n": 119,
-        "bias": 0.03,
-        "rmse": 1.96
+        "n": 120,
+        "bias": 0.0,
+        "rmse": 1.98
       },
       "ecmwf9": {
-        "n": 119,
-        "bias": -2.46,
-        "rmse": 3.41
+        "n": 120,
+        "bias": -2.47,
+        "rmse": 3.42
       },
       "icon": {
-        "n": 119,
-        "bias": -0.34,
-        "rmse": 1.88
+        "n": 120,
+        "bias": -0.35,
+        "rmse": 1.87
       },
       "nws": {
         "n": 2,
@@ -732,32 +732,32 @@
       "_best_rmse": "metno",
       "_vs_default": {
         "ecmwf": {
-          "n_paired": 119,
-          "mae": 1.47,
-          "beats_default_pct": 42.9,
+          "n_paired": 120,
+          "mae": 1.48,
+          "beats_default_pct": 42.5,
           "ties_pct": 2.5,
-          "best_pct": 26.9
+          "best_pct": 26.7
         },
         "ecmwf9": {
-          "n_paired": 119,
-          "mae": 2.66,
-          "beats_default_pct": 22.7,
-          "ties_pct": 3.4,
-          "best_pct": 13.4
+          "n_paired": 120,
+          "mae": 2.67,
+          "beats_default_pct": 22.5,
+          "ties_pct": 3.3,
+          "best_pct": 13.3
         },
         "hrrr": {
-          "n_paired": 119,
-          "mae": 1.26,
+          "n_paired": 120,
+          "mae": 1.27,
           "beats_default_pct": 0.0,
           "ties_pct": 100.0,
-          "best_pct": 30.3
+          "best_pct": 30.0
         },
         "icon": {
-          "n_paired": 119,
+          "n_paired": 120,
           "mae": 1.4,
-          "beats_default_pct": 46.2,
+          "beats_default_pct": 46.7,
           "ties_pct": 1.7,
-          "best_pct": 34.5
+          "best_pct": 35.0
         },
         "metno": {
           "n_paired": 2,
@@ -797,12 +797,12 @@
         "rmse": 2.14
       },
       "nws": {
-        "n": 1434,
+        "n": 1435,
         "bias": -1.72,
         "rmse": 2.71
       },
       "metno": {
-        "n": 1434,
+        "n": 1435,
         "bias": -2.05,
         "rmse": 3.29
       },
@@ -854,24 +854,24 @@
     },
     "wind_kt_+1h": {
       "hrrr": {
-        "n": 119,
-        "bias": 5.27,
+        "n": 120,
+        "bias": 5.28,
         "rmse": 5.96
       },
       "ecmwf": {
-        "n": 119,
-        "bias": 4.9,
-        "rmse": 5.86
+        "n": 120,
+        "bias": 4.85,
+        "rmse": 5.84
       },
       "ecmwf9": {
-        "n": 119,
-        "bias": 4.26,
-        "rmse": 5.12
+        "n": 120,
+        "bias": 4.23,
+        "rmse": 5.1
       },
       "icon": {
-        "n": 119,
-        "bias": 2.48,
-        "rmse": 3.8
+        "n": 120,
+        "bias": 2.46,
+        "rmse": 3.78
       },
       "nws": {
         "n": 2,
@@ -886,32 +886,32 @@
       "_best_rmse": "nws",
       "_vs_default": {
         "ecmwf": {
-          "n_paired": 119,
-          "mae": 5.01,
-          "beats_default_pct": 55.5,
-          "ties_pct": 3.4,
-          "best_pct": 8.4
+          "n_paired": 120,
+          "mae": 4.97,
+          "beats_default_pct": 55.8,
+          "ties_pct": 3.3,
+          "best_pct": 8.3
         },
         "ecmwf9": {
-          "n_paired": 119,
-          "mae": 4.36,
-          "beats_default_pct": 68.1,
+          "n_paired": 120,
+          "mae": 4.33,
+          "beats_default_pct": 68.3,
           "ties_pct": 1.7,
-          "best_pct": 14.3
+          "best_pct": 15.0
         },
         "hrrr": {
-          "n_paired": 119,
-          "mae": 5.27,
+          "n_paired": 120,
+          "mae": 5.28,
           "beats_default_pct": 0.0,
           "ties_pct": 100.0,
-          "best_pct": 8.4
+          "best_pct": 8.3
         },
         "icon": {
-          "n_paired": 119,
-          "mae": 2.76,
-          "beats_default_pct": 86.6,
+          "n_paired": 120,
+          "mae": 2.74,
+          "beats_default_pct": 86.7,
           "ties_pct": 0.8,
-          "best_pct": 68.9
+          "best_pct": 68.3
         },
         "metno": {
           "n_paired": 2,
@@ -951,13 +951,13 @@
         "rmse": 3.7
       },
       "nws": {
-        "n": 1434,
+        "n": 1435,
         "bias": 3.7,
         "rmse": 5.05
       },
       "metno": {
-        "n": 1434,
-        "bias": 5.16,
+        "n": 1435,
+        "bias": 5.15,
         "rmse": 5.9
       },
       "_best_rmse": "icon",
