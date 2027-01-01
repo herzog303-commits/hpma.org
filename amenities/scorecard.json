@@ -1,10 +1,10 @@
 {
-  "generated_utc": "2027-01-01T07:37:06Z",
-  "n_verified": 117868,
+  "generated_utc": "2027-01-01T07:54:30Z",
+  "n_verified": 117869,
   "n_pending": 946,
   "variables": {
     "surge_ft": {
-      "n": 7427,
+      "n": 7428,
       "bias": -0.38,
       "mae": 0.46,
       "rmse": 0.57,
@@ -263,19 +263,19 @@
       "n": 4202,
       "brier": 0.086,
       "base_rate": 0.135,
-      "brier_skill_vs_climo": 0.265,
+      "brier_skill_vs_climo": 0.266,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "n_cond": 4202,
       "brier_cond_climo": 0.116,
       "brier_skill_vs_cond_climo": 0.26,
       "contingency_p50": {
         "hits": 165,
-        "false_alarms": 86,
+        "false_alarms": 85,
         "misses": 401,
         "pod": 0.292,
-        "far": 0.343,
+        "far": 0.34,
         "csi": 0.253,
-        "freq_bias": 0.443,
+        "freq_bias": 0.442,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       },
       "calibration": {
@@ -287,20 +287,20 @@
       "since_refit": {
         "n": 4202,
         "base_rate": 0.135,
-        "brier": 0.0857,
-        "brier_skill_vs_climo": 0.265,
+        "brier": 0.0856,
+        "brier_skill_vs_climo": 0.266,
         "_note": "fitted model against a METAR target, from 2026-09-25. The pooled number above still carries the retired GOES-based rows.",
         "n_cond": 4202,
         "brier_cond_climo": 0.116,
         "brier_skill_vs_cond_climo": 0.26,
         "contingency_p50": {
           "hits": 165,
-          "false_alarms": 86,
+          "false_alarms": 85,
           "misses": 401,
           "pod": 0.292,
-          "far": 0.343,
+          "far": 0.34,
           "csi": 0.253,
-          "freq_bias": 0.443,
+          "freq_bias": 0.442,
           "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
         }
       }
@@ -309,16 +309,16 @@
       "n": 4202,
       "brier": 0.065,
       "base_rate": 0.061,
-      "brier_skill_vs_climo": -0.135,
+      "brier_skill_vs_climo": -0.134,
       "note": "lower Brier better; skill>0 beats always-forecasting-climatology",
       "contingency_p50": {
         "hits": 80,
-        "false_alarms": 171,
+        "false_alarms": 170,
         "misses": 175,
         "pod": 0.314,
-        "far": 0.681,
+        "far": 0.68,
         "csi": 0.188,
-        "freq_bias": 0.984,
+        "freq_bias": 0.98,
         "_note": "event = obs 1; forecast 'yes' when p >= 0.5. CSI ignores correct no's, so it is not inflated by an easy base rate."
       },
       "_note": "The SAME P(clear in 3 h) as sky_clear_3h, scored against the GOES cloud mask (nearest scan within 45 min, under 25%) instead of the airfield METARs it was fitted on. METAR cannot see cloud above 12,000 ft, so this is the 'is the sky actually clear' reading. First look (2026-09-29, 447 hours since the refit): skill +0.50 against METAR, +0.03 against the satellite; the truths disagreed on 23% of hours, 100 of 103 of them airfields-clear under satellite cloud. Not shown on the board."
@@ -459,13 +459,13 @@
     "2h": {
       "tempfix": {
         "n": 3915,
-        "bias": -0.24,
+        "bias": -0.23,
         "mae": 1.2
       },
       "carry": {
         "n": 3915,
         "bias": -0.08,
-        "mae": 0.94
+        "mae": 0.93
       }
     },
     "3h": {
@@ -511,11 +511,11 @@
     "corrected": {
       "n": 4063,
       "bias": -0.27,
-      "mae": 1.11,
-      "rmse": 1.47
+      "mae": 1.1,
+      "rmse": 1.46
     },
     "_note": "paired on identical valid hours, against the MEDIAN OF >=3 STATIONS -- the quantity train_tempfix.py was fitted on. 'raw' is Open-Meteo temperature_2m, the exact input tempfix corrects; it is NOT nc['temp_cove_f'], which already carries its own cove offset and briefly stood in here, making the correction look twice as bad as the forecast it was not correcting. Verifying against the primary station alone would be the same category of error: the primary station has its own microclimate, about 1 F from the network at any hour, and that microclimate is this project's subject rather than model error. If corrected is not better here, the correction is not working in production whatever the backtest said.",
-    "mae_change_pct": -5.1
+    "mae_change_pct": -6.0
   },
   "cove_verification": {
     "_note": "same forecast verified at the cove's own weather stations. This USED to be the contrast against Grapeview in variables{}, but GW2160 went off the air on 2026-09-16 and the live reference moved to the same cove station on 2026-09-21, so the two now share a SOURCE -- though not a SAMPLE, since cove rows shadow only the 0-lead forecasts, which is why the two still differ (1.42 vs 1.77 F when switched). The board corrects its displayed forecast from THIS table, so it is kept as the stable, board-facing contract. Restoring a genuine second site means GW2160 again -- done 2026-10-05, see two_site_verification; it matters because the two-site agreement is what makes the +3 kt wind bias a finding rather than a siting artifact.",
@@ -627,7 +627,7 @@
         "20": 7.75,
         "21": 7.47,
         "22": 7.51,
-        "23": 6.9
+        "23": 6.89
       },
       "hours_covered": 24,
       "min_n_per_hour": 165,
@@ -637,7 +637,7 @@
         "mean_observed": 5.279,
         "sd_corrected": 8.843,
         "sd_observed": 3.732,
-        "scale": 0.4221,
+        "scale": 0.422,
         "_apply": "after subtracting bias_by_hour_local: v = mean_observed + (v - mean_corrected) * scale",
         "_why": "the hour-corrected forecast carries 237% of the observed spread, so it is unbiased on average and still too windy at the top."
       }
